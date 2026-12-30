@@ -7,8 +7,8 @@ name: Deploy site
 # `github-deploy` (terraform/environments/mgt/github-deploy.tf), whose trust is
 # scoped to repo:monkey-got-thumbs/homepage on refs/heads/main.
 #
-# The sync is ADDITIVE for the main site (no --delete) and writers-digest is built
-# separately with its LLM endpoint pointed at the same-origin /api/wd Lambda.
+# The sync is ADDITIVE (no --delete): removing a page from the repo does NOT remove
+# it from the bucket. Delete retired paths from S3 by hand (see CLAUDE.md → Deploy).
 
 on:
   push:
@@ -54,24 +54,31 @@ jobs:
             --exclude ".playwright-mcp/*" \
             --exclude "scripts/*" \
             --exclude "content/*" \
-            --exclude "writers-digest/*" \
             --exclude "vendor/*" \
             --exclude "*.md" \
             --exclude ".gitignore" \
             --exclude "CNAME" \
             --exclude ".DS_Store" \
             --exclude "**/.DS_Store" \
-            --exclude "notes/*" --include "notes/*.html"
+            --exclude "notes/*"
 
-      # ── Writers Digest → /writers-digest/ (LLM at same-origin /api/wd) ──
-      - name: Build + sync Writers Digest
+      # ── The book's Markdown versions (index.md beside each page) ──────
+      # The sync above excludes *.md so repo docs never ship; these are the
+      # only Markdown files that are part of the site.
+      - name: Sync the book's Markdown versions
         run: |
-          rm -rf out && mkdir -p out/app
-          cp writers-digest/index.html out/
-          cp writers-digest/app/*.js out/app/
-          printf "/* deploy config */\nwindow.WD_LLM_ENDPOINT = '/api/wd';\n" > out/app/config.js
-          aws s3 sync out s3://$BUCKET/writers-digest/ \
-            --no-progress --delete --cache-control "public,max-age=60"
+          aws s3 sync . s3://$BUCKET/ \
+            --no-progress \
+            --cache-control "public,max-age=60" \
+            --content-type "text/markdown; charset=utf-8" \
+            --exclude "*" \
+            --include "contents/index.md" \
+            --include "preface/index.md" \
+            --include "chapters/*/index.md" \
+            --include "glossary/index.md" \
+            --include "recipes/index.md" \
+            --include "bibliography/index.md" \
+            --include "colophon/index.md"
 
       - name: Invalidate CloudFront
         run: |
