@@ -26,5 +26,131 @@
     "Expand what you can do — a little further each day",
     "Expand what you can do — a little further each day",
     "Expand what you can do — a little further each day"
+  ],
+  "about-eyebrow": [
+    "What this is about",
+    "What this is about",
+    "What this is about",
+    "What this is about",
+    "What this is about"
+  ],
+  "about-title": [
+    "Hum the tune, not just the taps",
+    "Hum the tune, not just the taps",
+    "Hum the tune, not just the taps",
+    "Hum the tune, not just the taps",
+    "Hum the tune, not just the taps"
+  ],
+  "about-lede": [
+    "When you know something well, it's hard to remember what it was like not to know it. People have this problem. So does AI. It's why working together goes wrong. We help you use AI to make shared ideas easy to see, so people and machines can work well together.",
+    "Once you know something, it's hard to imagine not knowing it. People do this to AI, and AI does it right back. It's the quiet reason teamwork goes wrong. We help you use AI to build the shared ground everyone needs, so people and machines can pick up each other's work.",
+    "Once you know something, it's hard to imagine not knowing it. We do it to each other, we do it to AI, and AI does it right back to us. It's the quiet reason collaboration stalls. We help you use AI to build common ground on purpose, shaping what you know so the point is obvious to anyone, human or machine.",
+    "Once you know something, you can't easily simulate not knowing it: the curse of knowledge. We brief AI as if it had been in the room; AI explains from everything it has read. Collaboration stalls on the gap. We help you use AI to build common ground deliberately, giving shared knowledge a shape whose point is obvious to any reader, human or machine.",
+    "Collaboration runs on common ground, and the curse of knowledge erodes it from both sides: humans brief models as if they shared our context, and models explain from a corpus no reader shares. We help you use AI to build common ground deliberately, encoding shared knowledge as structure whose intended reading is salient to any reader, human or machine."
+  ],
+  "try-title": [
+    "Now, the fix",
+    "Now, the fix",
+    "Now, the fix",
+    "Now, the fix",
+    "Now, the fix"
+  ],
+  "try-question": [
+    "You need to meet a friend in town tomorrow. You can't call or text first. What time do you go?",
+    "You have to meet a friend in town tomorrow, but you can't talk to each other first. What time do you go?",
+    "You have to meet a friend in town tomorrow, but you can't contact each other beforehand. What time do you turn up?",
+    "You have to meet a friend in town tomorrow, with no way to contact each other beforehand. What time do you turn up, and why that one?",
+    "You must meet a friend in town tomorrow with no way to confer beforehand. Which time do you choose, and what makes it the one you expect them to choose too?"
+  ],
+  "try-reveal": [
+    "See what most people pick",
+    "See what most people pick",
+    "See what most people pick",
+    "See what most people pick",
+    "See what most people pick"
+  ],
+  "try-answer": [
+    "Noon. No one agreed on it. The question makes one answer stand out, so you don't need to know each other at all. That's what we help you do: show what you know so the right answer is easy to spot.",
+    "Noon. Nobody agreed on it and nobody told you. The question itself makes one answer stand out, so you didn't need any shared history. That's what we help you do: shape what you know so the right answer is the easy one to see.",
+    "Noon. Nobody agreed on it and nobody told you. The shape of the question made one answer stand out, so you didn't need any shared history. That's the trick we want you to have: shape what you know so the right answer is the obvious one, for people and AI alike.",
+    "Noon. No agreement, no instruction: the shape of the problem singled out one answer, standing in for the shared history you didn't have. That's the skill we want to hand you: structure what you know so the intended reading is obvious to people and AI alike.",
+    "Noon: a Schelling focal point. The problem's structure substitutes for the shared history the two parties lack. That is the skill we want to hand you: encode shared knowledge as structure whose intended reading is salient to people and models alike."
+  ],
+  "ladder-caption": [
+    "Five reasons people end up doing the same thing. We mostly help with going from step 2 to step 3.",
+    "Five different reasons people end up doing the same thing. We mostly help with the move from rung 2 to rung 3.",
+    "Five different reasons people end up doing the same thing. We spend most of our time on the move from rung 2 to rung 3.",
+    "Five different reasons people end up doing the same thing. Most of our work is the move from rung 2 (everyone just knows) to rung 3 (the shape makes it obvious).",
+    "Five distinct mechanisms of coordination, not five strengths of belief. Most of our work is the move from rung 2, common knowledge, to rung 3, structural salience."
+  ],
+  "do-1-title": [
+    "Catch what you're assuming",
+    "Catch what you're assuming",
+    "Catch what you're assuming",
+    "Catch what you're assuming",
+    "Catch what you're assuming"
+  ],
+  "do-1-body": [
+    "Before you share an idea, ask: what am I sure everyone knows? That's often the part they're missing.",
+    "Before you share something, ask what you're sure everyone already knows. That's usually the bit the other person, or the AI, is missing.",
+    "Before you share anything, find what you're sure everyone already knows. That's usually the melody the other person (or the AI) can't hear.",
+    "Before sharing, list what you assume the other side already knows. That's usually the melody they can't hear, whether they're a colleague or a model.",
+    "Before transmitting, enumerate the context you assume is shared. That is usually precisely the context the receiver, human or model, lacks."
+  ],
+  "do-2-title": [
+    "Give it a shape",
+    "Give it a shape",
+    "Give it a shape",
+    "Give it a shape",
+    "Give it a shape"
+  ],
+  "do-2-body": [
+    "Use AI to try different ways to show it, like a picture, slides or a simple form. Keep the one where the point is easiest to see.",
+    "Use AI to try a few shapes quickly (a picture, a ladder, some slides, something to play with, a fill-in form) and keep the one where the point is easiest to see.",
+    "Use AI to try shapes quickly (a picture, a ladder, a set of slides, something to play with, a fill-in template) and keep the one where the point jumps out. Clear shapes work for AI readers too.",
+    "Use AI to try several shapes quickly (a ladder, a two-by-two, slides, something to play with, a fill-in template) and keep the one where the intended reading jumps out. Well-shaped context is what models read best too.",
+    "Use AI to draft several structures quickly (a ladder, a two-by-two, a sequence, an explorable, a template with named slots) and keep the one whose intended reading is obvious. The same structure is the most reliable context for a model."
+  ],
+  "do-3-title": [
+    "Name it, then share it",
+    "Name it, then share it",
+    "Name it, then share it",
+    "Name it, then share it",
+    "Name it, then share it"
+  ],
+  "do-3-body": [
+    "A good name is a shortcut to something you both know. Show the thing first, then name it, and put it where everyone can find it again.",
+    "A good name is a shortcut to something you both already know. Show the thing first, then name it, and keep it where everyone can find it again.",
+    "A good name is a shortcut to something you both already know. Show the thing first, then give it a name, and put it somewhere everyone can point back to.",
+    "A name is a shortcut to something you both already know; a description is how you build it for someone who doesn't. So show the thing first, then name it, and keep it somewhere everyone can point back to.",
+    "A name only works if the listener already holds what it points to; a description builds it for someone who doesn't. So build the thing first, name it second, and introduce the name somewhere public that everyone can point back to."
+  ],
+  "tap-title": [
+    "First, the problem",
+    "First, the problem",
+    "First, the problem",
+    "First, the problem",
+    "First, the problem"
+  ],
+  "tap-question": [
+    "Tap the tune of \"Happy Birthday\" on a table for a friend. No humming. How often do you think people guess the song?",
+    "Tap out \"Happy Birthday\" on a table for a friend, with no humming. How often do you think listeners guess the song?",
+    "Tap out \"Happy Birthday\" on a table for a friend, no humming. Out of every ten people who listen, how many do you think would name the song?",
+    "Tap the rhythm of \"Happy Birthday\" on a table for a friend, no humming. What share of listeners do you expect to name the song?",
+    "Tap the rhythm of a well-known song for a listener, without humming. Estimate the proportion of listeners who identify it."
+  ],
+  "tap-reveal": [
+    "See what really happens",
+    "See what really happens",
+    "See what really happens",
+    "See what really happens",
+    "See what really happens"
+  ],
+  "tap-answer": [
+    "The tappers thought half the people would guess. Only about 1 in 40 did. The tapper hears the whole song in their head. The listener just hears knocking. AI is like the listener when you ask it for help, and you are the listener when it explains.",
+    "In a Stanford study, tappers guessed half their listeners would get it. Only about 1 in 40 did. The tapper hears the whole song in their head; the listener hears knocking. When you ask AI for help, it's the listener. When it explains things to you, you are.",
+    "In a Stanford study, tappers expected half their listeners to get it. About 1 in 40 did. The tapper hears the melody in their head; the listener hears knocks on a table. When you brief an AI, it's the listener. When it explains something to you, you are.",
+    "In Elizabeth Newton's Stanford study, tappers predicted 50% of listeners would name the song; 2.5% did. The tapper can't un-hear the melody; the listener gets only knocks. Brief an AI and it's the listener; let it explain and you are.",
+    "Newton (Stanford, 1990): tappers predicted 50% recognition; listeners achieved 2.5%. The tapper cannot suppress the melody; the listener receives only rhythm. The asymmetry runs both ways between people and models."
   ]
 }

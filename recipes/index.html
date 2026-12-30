@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Recipes · Monkey Got Thumbs</title>
+    <meta name="description" content="Step-by-step methods with example AI prompts for unwinding a task, making a signpost, a guided sequence and an explorable, and testing whether it landed.">
+    <link rel="canonical" href="https://monkey-got-thumbs.com/recipes/">
+    <link rel="alternate" type="text/markdown" href="/recipes/index.md" title="This page as Markdown">
+    <link rel="prev" href="/glossary/">
+    <link rel="next" href="/bibliography/">
+    <link rel="contents" href="/contents/">
+    <meta name="theme-color" content="#0E0B1A">
+    <meta name="color-scheme" content="dark light">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Monkey Got Thumbs">
+    <meta property="og:title" content="Recipes">
+    <meta property="og:description" content="Step-by-step methods with example AI prompts for unwinding a task, making a signpost, a guided sequence and an explorable, and testing whether it landed.">
+    <meta property="og:url" content="https://monkey-got-thumbs.com/recipes/">
+    <meta property="og:image" content="https://monkey-got-thumbs.com/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/book.css">
+    <script src="/assets/js/book/theme-init.js"></script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Recipes",
+    "url": "https://monkey-got-thumbs.com/recipes/",
+    "description": "Step-by-step methods with example AI prompts for unwinding a task, making a signpost, a guided sequence and an explorable, and testing whether it landed.",
+    "inLanguage": "en-GB",
+    "isPartOf": {
+        "@type": "Book",
+        "name": "Monkey Got Thumbs",
+        "url": "https://monkey-got-thumbs.com/contents/"
+    }
+}
+    </script>
+    <script src="/assets/js/book/kit.js" defer></script>
+    <script src="/assets/js/book/book.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header class="book-bar">
+    <a class="book-bar__home" href="/contents/"><img src="/logo.png" alt="" width="36" height="36"><span>Monkey Got Thumbs</span></a>
+    <span class="book-bar__here" aria-hidden="true"></span>
+    <nav class="book-bar__links" aria-label="Book">
+        <a href="/contents/">Contents</a>
+        <button type="button" class="theme-toggle" hidden>Light pages</button>
+    </nav>
+</header>
+
+<main id="text">
+<article class="back">
+    <section class="page-head" aria-labelledby="recipes-h">
+        <p class="eyebrow"><a href="/contents/#back-matter">Back matter</a></p>
+        <h1 id="recipes-h">Recipes</h1>
+        <p class="chapter-dek">Step-by-step methods, with example prompts, for building structures people and agents read the same way</p>
+    </section>
+
+    <section id="how-to-use-these" aria-labelledby="how-to-use-these-h">
+        <h2 id="how-to-use-these-h">How to use these recipes</h2>
+        <p>Each recipe is a method you can follow with an AI assistant at your elbow. The example prompts are starting points: replace the parts in square brackets, keep the structure, and read what comes back with the same suspicion you would bring to a confident new colleague. Every recipe ends with a check, because a structure that hasn’t been tested on a reader is a guess. The chapters show each method worked through on one example, the discharge queue at Port Hallam Hospital, and each recipe links to its chapter.</p>
+        <p>The recipes run in the order you’ll usually need them: unwind the task, then point, walk or push depending on who the reader is and where they stand in the <a href="/glossary/#context-bubble">context bubble</a>, then test, and label your evidence honestly throughout.</p>
+    </section>
+
+    <section id="recipe-decompose" aria-labelledby="recipe-decompose-h">
+        <h2 id="recipe-decompose-h">Recipe 1: Unwind a task into stable steps</h2>
+        <p><strong>Use it when</strong> a task is too big to hold in your head, or when you are about to hand it to an agent. Complex tasks are two tasks: unwinding into steps, then doing the steps. Do the first one on purpose. The idea comes from Herbert Simon’s two watchmakers, told in <a href="/chapters/1-the-amplifier/#the-two-watchmakers">Chapter 1, the two watchmakers</a>: the one who built in stable sub-assemblies finished his watches; the one who built all at once kept losing his work to interruptions.</p>
+        <ol>
+            <li>Write the goal as one sentence that says what “done” looks like.</li>
+            <li>Ask for the steps, and for each step: what done looks like, what it depends on, and how you’d check it.</li>
+            <li>Group the steps into small, stable sub-assemblies, each ending in something you could save, show or hand over.</li>
+            <li>Mark every step whose result you can’t check cheaply. Those are where an error will hide.</li>
+            <li>Do the groups in order, checking each before starting the next.</li>
+        </ol>
+        <div class="recipe">
+            <p class="explorable-title">Prompt</p>
+<pre><code>I need to [goal, in one sentence that says what done looks like].
+Before doing anything, unwind it into steps. For each step give:
+  - what done looks like for that step
+  - what it depends on
+  - how I would check it, and how long checking would take
+Group the steps into small, stable sub-assemblies of a few
+steps, each ending in something I could save or show someone, so
+that an interruption only costs the current group.
+Flag any step whose result I could not check cheaply.
+Do not start the work yet.</code></pre>
+        </div>
+        <p><strong>Check:</strong> could someone else pick up the work after any group and carry on? If not, the groups aren’t stable yet. If an agent is doing the work, give it the groups one at a time and check each result yourself; agents are now better at unwinding than at verifying (<a href="/chapters/1-the-amplifier/#agents-and-harnesses">Chapter 1, agents and harnesses</a>).</p>
+    </section>
+
+    <section id="recipe-signpost" aria-labelledby="recipe-signpost-h">
+        <h2 id="recipe-signpost-h">Recipe 2: Make a signpost</h2>
+        <p><strong>Use it when</strong> people need to know which way the answer lies, not why: a waiting room, a team channel, a shop window, a page an agent will skim. A <a href="/glossary/#signpost">signpost</a> points at a bubble without explaining it. The worked example is Kiri’s waiting-room sign in <a href="/chapters/7-signposts/#building-a-signpost-with-ai">Chapter 7, building a signpost with AI</a>.</p>
+        <ol>
+            <li>Name the one fact at the core that your readers need, and where it comes from (a model, your data, a rule).</li>
+            <li>Name the reader: where they stand, what they already know, how long they will look.</li>
+            <li>Pick the shape from the idea’s shape: a single number, a comparison, a scale, an arrow, a before and after (<a href="/chapters/7-signposts/#shapes-that-point">Chapter 7, shapes that point</a>).</li>
+            <li>Ask for three versions with different shapes; keep the one where the point jumps out at a glance.</li>
+            <li>Say where the number comes from and how sure it is, in a few words (<a href="#recipe-label-the-rung">Recipe 6</a>).</li>
+            <li>Put it where everyone can see it and can see that everyone else sees it. A signpost in a private inbox is a note.</li>
+        </ol>
+        <div class="recipe">
+            <p class="explorable-title">Prompt</p>
+<pre><code>Here is a fact and where it comes from:
+  fact: [e.g. the average wait for discharge sign-off is about 4 hours]
+  source: [e.g. the ward board: 3 patients waiting, about 0.8 signed off an hour]
+  how sure: [established / contested / an estimate]
+The readers are [who], standing [where], who already know [what],
+and will look for about [how long].
+Design a sign that points them to this fact in under 25 words plus
+one number or small picture. Give me three versions with different
+shapes (one big number, a comparison, a scale). For each, tell me
+what a tired reader could misread it as.</code></pre>
+        </div>
+        <p><strong>Check:</strong> show it to three people who weren’t involved, and to an agent, and ask each “what does this tell you?” If their one-sentence answers match yours, it works. If not, change the sign, not the readers.</p>
+    </section>
+
+    <section id="recipe-guided-sequence" aria-labelledby="recipe-guided-sequence-h">
+        <h2 id="recipe-guided-sequence-h">Recipe 3: Turn a deck into a guided sequence</h2>
+        <p><strong>Use it when</strong> you have a presentation that contains the point but doesn’t deliver it. A <a href="/glossary/#guided-sequence">guided sequence</a> carries the reader to the point in an order that builds it. The worked example is Priya’s forty-slide board deck in <a href="/chapters/8-guided-sequences/#building-a-sequence-with-ai">Chapter 8, building a sequence with an agent</a>, and the cautionary tale is the Columbia slide in <a href="/chapters/8-guided-sequences/#the-last-bullet">Chapter 8, the last bullet</a>.</p>
+        <ol>
+            <li>Find the one claim the audience must leave with, and where it sits in the deck now.</li>
+            <li>Make that claim the headline of the step where it lands, written as a sentence, not a topic.</li>
+            <li>Work backwards: what must the reader already hold for that step to land? Each answer is an earlier step. Stop at about nine.</li>
+            <li>Give each step one point, one picture and one line of evidence.</li>
+            <li>Put a <a href="/glossary/#bet">bet</a> before the key step, so readers commit before they see the answer.</li>
+            <li>Move everything that doesn’t carry the point to an appendix, however interesting, and cut pure decoration, because decorative detail lowers learning.</li>
+        </ol>
+        <div class="recipe">
+            <p class="explorable-title">Prompt for an agent</p>
+<pre><code>Here is a deck: [attach or paste].
+1. Find the single claim the audience must leave with, and tell me
+   which slide it is on now and where on the slide.
+2. Propose a sequence of at most nine steps that leads to it. For
+   each step give: a headline that states the step's point as a
+   full sentence, the one figure it needs, and what the reader must
+   already know for it to land.
+3. Before the key step, add one question for the reader to answer
+   before seeing it, with three options, one of them the common
+   mistake.
+4. List everything you moved to the appendix or cut, and why.
+Do not invent numbers: use only figures in the deck, and say which
+slide each comes from.</code></pre>
+        </div>
+        <p><strong>Check:</strong> give the sequence to someone who wasn’t at any meeting about it. Ask them to tell you the claim and the one number that supports it. If they can’t, find the step where they lost the thread.</p>
+    </section>
+
+    <section id="recipe-explorable" aria-labelledby="recipe-explorable-h">
+        <h2 id="recipe-explorable-h">Recipe 4: Build an explorable</h2>
+        <p><strong>Use it when</strong> readers will ask “what if?”, and the answer comes from a model you can compute. An <a href="/glossary/#explorable">explorable</a> is a model everyone can push on and get the same outcome from. The worked example is the sign-off model built at a kitchen table in <a href="/chapters/9-explorables/#building-an-explorable-with-ai">Chapter 9, building an explorable with AI</a>.</p>
+        <ol>
+            <li>Fill in seven fields before writing any code:
+                <ul>
+                    <li><strong>Misconception:</strong> what most readers believe.</li>
+                    <li><strong>Minimal model:</strong> the smallest computable model that shows the truth.</li>
+                    <li><strong>Surprising prediction:</strong> one result the model gets right and the misconception gets wrong.</li>
+                    <li><strong>Bet:</strong> a question with three options, one of them the misconception’s answer.</li>
+                    <li><strong>Knob:</strong> the one control that matters most.</li>
+                    <li><strong>Takeaway:</strong> one sentence.</li>
+                    <li><strong>Invariant:</strong> what a reader should be able to predict afterwards without the model.</li>
+                </ul>
+            </li>
+            <li>Check the model’s numbers with code before building any interface.</li>
+            <li>Build the static version first: a chart or table of the key results, readable with scripts off and by agents.</li>
+            <li>Then add the bet, the knob and the live chart, with every number computed by the model.</li>
+            <li>State the model’s assumptions next to it, where readers will see them.</li>
+        </ol>
+        <div class="recipe">
+            <p class="explorable-title">Prompt, part 1: the fields</p>
+<pre><code>I want to build an explorable about [idea] for [reader].
+Before any code, help me fill in these fields:
+  misconception, minimal model, surprising prediction,
+  bet (question + three options, one from the misconception),
+  knob (one control), takeaway (one sentence),
+  invariant (what a reader can predict afterwards without the model).
+Then write a short script that computes the model's key numbers,
+run it, and show me the numbers so I can check them.</code></pre>
+            <p class="explorable-title">Prompt, part 2: the page</p>
+<pre><code>Build it as one HTML page with its script in a separate file and no
+external libraries. Put a static table of the key results in the
+HTML first. Then: the bet, which hides its answer until the reader
+picks; one native slider for the knob; a chart that redraws from the
+model; a one-line readout. Compute every number from the model.
+List the model's assumptions under the chart.</code></pre>
+        </div>
+        <p><strong>Check:</strong> the invariant is the test. After five minutes with the explorable, can a reader predict the next case without touching the knob? Can an agent, given only the page, state the same prediction?</p>
+    </section>
+
+    <section id="recipe-same-reading-test" aria-labelledby="recipe-same-reading-test-h">
+        <h2 id="recipe-same-reading-test-h">Recipe 5: Run the same-reading test</h2>
+        <p><strong>Use it when</strong> you think a structure is finished. The <a href="/glossary/#same-reading-test">same-reading test</a> asks whether everyone who explores it, human or agent, sees the same outcome, or the same unresolved outcome. The worked example is the board meeting in <a href="/chapters/10-did-it-land/#the-same-reading-test">Chapter 10, the same-reading test</a>.</p>
+        <ol>
+            <li>Before: ask three to five readers the bet question, and write down their answers.</li>
+            <li>Let them explore the structure, without coaching.</li>
+            <li>After: ask the same question, then a new case they haven’t seen.</li>
+            <li>Ask each reader for one sentence: “what does it show?” Put the sentences side by side.</li>
+            <li>Do the same with an agent: give it the page, or its Markdown, and ask the same questions.</li>
+            <li>Where the readings split, find the step where they diverged, and fix the structure there.</li>
+        </ol>
+        <div class="recipe">
+            <p class="explorable-title">Prompt for an agent reader</p>
+<pre><code>Read this page: [URL, or paste the text].
+Use no other source. Answer:
+  1. What does the page claim? One sentence.
+  2. [the bet question, with its options]
+  3. [a new case the page does not show directly]
+For each answer, quote the sentence or figure caption you relied on.
+If the page does not settle a question, say so instead of guessing.</code></pre>
+        </div>
+        <p><strong>Check:</strong> if every reader’s sentence says the same thing in different words, the structure landed. If they agree that the question is open, that counts too: the same unresolved outcome is a shared reading.</p>
+    </section>
+
+    <section id="recipe-label-the-rung" aria-labelledby="recipe-label-the-rung-h">
+        <h2 id="recipe-label-the-rung-h">Recipe 6: Label your evidence honestly</h2>
+        <p><strong>Use it when</strong> you put any claim in front of other people. Readers extend you the benefit of the doubt; labelling is how you keep it safe for them. Two labels do the work. The first says why people agree: which <a href="/glossary/#rung">rung</a> of the <a href="/chapters/3-gravity/#the-coordination-ladder">coordination ladder in Chapter 3</a> the claim stands on (shared belief, common knowledge, structural salience, precedent or imposition). The second says how solid it is: <a href="/glossary/#established">established</a>, <a href="/glossary/#contested">contested</a>, <a href="/glossary/#hearsay">hearsay</a> or <a href="/glossary/#refuted">refuted</a>, and whether you read the source or only saw it cited.</p>
+        <ol>
+            <li>List every claim on your sign, deck or page.</li>
+            <li>For each, write where it comes from: a model, data, a rule, a habit, a story.</li>
+            <li>Give it both labels, the rung it stands on and its status, and note whether you read the source yourself.</li>
+            <li>Don’t dress precedent (“it’s how we do it”) up as common knowledge (“everybody knows”), or a rule from outside up as a law of nature.</li>
+            <li>Rewrite anything presented as more certain than its source allows, keeping it short.</li>
+        </ol>
+        <div class="recipe">
+            <p class="explorable-title">Prompt</p>
+<pre><code>Here are the claims on my [sign / deck / page]: [list].
+For each claim tell me:
+  - where it comes from: a model, data, a rule, a habit, or a story
+  - why people agree with it: shared belief, common knowledge, the
+    shape of the problem, precedent, or a rule imposed from outside
+  - which status label fits: established, contested, hearsay, or refuted
+  - whether it is presented as more certain than its source allows
+Then suggest wording that is honest about each claim and still short.
+If you don't know a claim's source, say so; don't guess one.</code></pre>
+        </div>
+        <p><strong>Check:</strong> could a reader who followed your labels decide for themselves which claims to rely on without asking you? That is what makes trusting you cheap and safe, which is the point of <a href="/chapters/2-the-benefit-of-the-doubt/#checking-done-once-upstream">Chapter 2, checking done once, upstream</a>.</p>
+    </section>
+</article>
+</main>
+
+<nav class="book-nav" aria-label="Book pages">
+    <ul>
+        <li><a class="prev" href="/glossary/"><span class="dir">Previous</span><span class="name">Glossary</span></a></li>
+        <li><a class="next" href="/bibliography/"><span class="dir">Next</span><span class="name">Bibliography</span></a></li>
+    </ul>
+</nav>
+
+<footer class="book-foot">
+    <ul>
+        <li><a href="/contents/">Contents</a></li>
+        <li><a href="/glossary/">Glossary</a></li>
+        <li><a href="/recipes/">Recipes</a></li>
+        <li><a href="/bibliography/">Bibliography</a></li>
+        <li><a href="/colophon/">Colophon</a></li>
+        <li><a href="/recipes/index.md">This page as Markdown</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+    </ul>
+</footer>
+</body>
+</html>

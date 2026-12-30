@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Chapter 9: Explorables · Monkey Got Thumbs</title>
+    <meta name="description" content="An explorable is a model anyone can push on and get the same answer. Chapter 9 builds three: a busy sign-off desk, the Beer Game and the 85% hospital bed rule.">
+    <link rel="canonical" href="https://monkey-got-thumbs.com/chapters/9-explorables/">
+    <link rel="alternate" type="text/markdown" href="/chapters/9-explorables/index.md" title="This chapter as Markdown">
+    <link rel="prev" href="/chapters/8-guided-sequences/">
+    <link rel="next" href="/chapters/10-did-it-land/">
+    <link rel="contents" href="/contents/">
+    <meta name="theme-color" content="#0E0B1A">
+    <meta name="color-scheme" content="dark light">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Monkey Got Thumbs">
+    <meta property="og:title" content="Chapter 9: Explorables">
+    <meta property="og:description" content="An explorable is a model anyone can push on and get the same answer. Chapter 9 builds three: a busy sign-off desk, the Beer Game and the 85% hospital bed rule.">
+    <meta property="og:url" content="https://monkey-got-thumbs.com/chapters/9-explorables/">
+    <meta property="og:image" content="https://monkey-got-thumbs.com/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/book.css">
+    <script src="/assets/js/book/theme-init.js"></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Chapter",
+        "name": "Explorables",
+        "alternativeHeadline": "A model everyone can push on and get the same answer",
+        "position": 9,
+        "url": "https://monkey-got-thumbs.com/chapters/9-explorables/",
+        "description": "An explorable is a model anyone can push on and get the same answer. Chapter 9 builds three: a busy sign-off desk, the Beer Game and the 85% hospital bed rule.",
+        "inLanguage": "en-GB",
+        "isPartOf": {
+            "@type": "Book",
+            "name": "Monkey Got Thumbs",
+            "url": "https://monkey-got-thumbs.com/contents/"
+        }
+    }
+    </script>
+    <script src="/assets/js/book/kit.js" defer></script>
+    <script src="/assets/js/book/ch9.js" defer></script>
+    <script src="/assets/js/book/book.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header class="book-bar">
+    <a class="book-bar__home" href="/contents/"><img src="/logo.png" alt="" width="36" height="36"><span>Monkey Got Thumbs</span></a>
+    <span class="book-bar__here" aria-hidden="true"></span>
+    <nav class="book-bar__links" aria-label="Book">
+        <a href="/contents/">Contents</a>
+        <button type="button" class="theme-toggle" hidden>Light pages</button>
+    </nav>
+</header>
+
+<main id="text">
+<article class="chapter">
+
+    <header class="chapter-head">
+        <p class="chapter-part"><a href="/contents/#part-3">Part III · How</a></p>
+        <p class="chapter-number" aria-hidden="true">9</p>
+        <h1><span class="visually-hidden">Chapter 9: </span>Explorables</h1>
+        <p class="chapter-dek">A model everyone can push on and get the same answer</p>
+    </header>
+
+    <section class="chapter-summary" id="summary" aria-labelledby="summary-h">
+        <h2 id="summary-h">What this chapter claims</h2>
+        <p>An <a href="/glossary/#explorable">explorable</a> is a model that anyone, person or <a href="/glossary/#agent">agent</a>, can change and watch respond, built so that everyone who pushes on it gets the same answer or sees the same open question. The idea goes back to Licklider and Taylor’s 1968 “dynamic medium in which premises will flow into consequences”; Bret Victor said in 2024 that his explorable explanations were meant as arguments backed by models readers could change. A working explorable has seven parts: misconception, minimal model, surprising prediction, <a href="/glossary/#bet">bet</a>, knob, takeaway and invariant. This chapter builds three. A single sign-off desk’s wait goes from 4 hours at 80% busy to 9 at 90% and 19 at 95%. In the Beer Game a small winter surge becomes a boom and bust that shared information shrinks but doesn’t remove. Erlang’s loss formula shows the 85% bed rule can’t fit every ward size. Evidence that interactivity itself aids understanding is thin; predicting first is its best-supported part.</p>
+    </section>
+
+    <nav class="chapter-toc" aria-labelledby="toc-h">
+        <h2 id="toc-h">In this chapter</h2>
+        <ol>
+            <li class="is-scene"><a href="#the-kitchen-table">The kitchen table</a><span class="toc-note">Helen asks two questions the nine steps can’t answer, so you, Arthur and Hora build a model she can push on.</span></li>
+            <li><a href="#premises-into-consequences">Premises into consequences</a><span class="toc-note">A shared model that turns premises into consequences, from Licklider and Taylor to Victor.</span></li>
+            <li><a href="#anatomy-of-an-explorable">The anatomy of an explorable</a><span class="toc-note">Seven parts you can write down before any code.</span></li>
+            <li><a href="#busier-means-slower">Busier means slower</a><span class="toc-note">The sign-off desk at 80%, 90% and 95% busy: a bet, three guided steps and a sandbox.</span></li>
+            <li><a href="#the-beer-game">The Beer Game</a><span class="toc-note">Four links that can’t see each other turn a small surge into a boom and bust.</span></li>
+            <li><a href="#the-eighty-five-percent-rule">The 85% rule</a><span class="toc-note">One simulated hospital became a universal target, but safe occupancy depends on size.</span></li>
+            <li><a href="#does-interactivity-help">Does interactivity help?</a><span class="toc-note">The evidence is thin; predicting before the reveal helps most.</span></li>
+            <li><a href="#building-an-explorable-with-ai">Building an explorable with AI</a><span class="toc-note">Nine steps with prompts, from misconception to reader test.</span></li>
+            <li><a href="#agents-can-explore-too">Agents can explore too</a><span class="toc-note">The same model gives an agent the same answer, so the invariant becomes a test for machines.</span></li>
+            <li class="is-scene"><a href="#the-night-before">The night before</a><span class="toc-note">The model works for everyone who’s tried it, and you bet on how the board will read it.</span></li>
+            <li><a href="#notes">Notes</a><span class="toc-note">Sources for every claim, with links.</span></li>
+        </ol>
+    </nav>
+
+    <!-- ===== OPENING SCENE ===== -->
+    <section class="scene" id="the-kitchen-table" aria-labelledby="the-kitchen-table-h">
+        <p class="scene-stamp">Arthur’s kitchen · 7:40 p.m. · Week 8</p>
+        <h2 id="the-kitchen-table-h">The kitchen table</h2>
+        <p>Arthur Penhaligon, the retired telephone-exchange engineer who volunteers at the hospital’s main entrance, keeps his kitchen table under an oilcloth printed with lemons, rubbed white along the edge where his forearms rest. On it, in the order he set them out before you arrived: a brown teapot under a knitted cosy, a plate of ginger biscuits, a slide rule in a leather case, the hour-by-hour arrival figures for the sign-off desk that he asked you for weeks ago, now annotated in pencil, and a green hardback gone soft from handling. The cover says <i>Traffic Tables</i> in faded capitals. Rain ticks on the window over the sink.</p>
+        <p>You put your laptop beside the biscuits and, beside the laptop, the nine steps that Priya Nair, the bed manager, made for the hospital’s board. Nine printed pages, one idea to a page: her forty slides from last week, boiled down until the number that matters is on page one instead of in the last bullet of slide 31.</p>
+        <p>“Read me her reply again,” Arthur says.</p>
+        <p>You read it from your phone. Helen Marsh, the chief executive, sent it at 6:12 p.m., three hours after Priya sent the steps round. The letter she mentions is the ministry’s, which she passed on in your first week: senior clinicians’ time “95% productively utilised”, and beds no more than 85% full.</p>
+        <p>“‘This is the clearest thing anyone has shown me about the sign-off desk. Thank you both. Two questions before the board. What if we only went to 92%, not 95? And does the same thing apply to beds? The letter says 85% there.’”</p>
+        <p>“Two questions,” Arthur says. “Nine steps. Neither question is in the nine steps.”</p>
+        <p>“Priya could add a tenth.”</p>
+        <p>“She could. Then the board asks an eleventh.” He lifts the cosy, pours, and pushes a cup across to you. “When I was an apprentice, the engineers didn’t answer your questions about traffic. They handed you the tables. You’d come in with ‘what if the new estate puts two hundred subscribers on the Harbour exchange?’ and you’d find the row yourself, and it would be the same row the chief engineer would have found. Nobody had to trust your arithmetic. Everyone had the same book. If two engineers disagreed about a route, they didn’t argue about who was cleverer. They opened the book at the same page.”</p>
+        <p>“Helen hasn’t got a book.”</p>
+        <p>“No. So we’ll make her one that does the arithmetic while she watches.”</p>
+        <p>Hora, your AI companion, speaks from the laptop, at the low volume you keep it on in other people’s houses. “A table answers the questions somebody thought to print. A model answers the ones they didn’t. I’d like to unwind it before anyone writes code.”</p>
+        <p>“Unwind away,” Arthur says.</p>
+        <p>“Seven things. What does Helen believe that isn’t so? What’s the smallest model that shows her? What does the model predict that her belief doesn’t? What will we ask her to bet before she sees it? Which one thing is she allowed to change? What sentence should she leave with? And what should she be able to predict afterwards, without the model in front of her?”</p>
+        <p>Arthur draws the slide rule out of its case and lays it parallel to the edge of the table, the way other people straighten a knife. “The belief is easy. A busy desk is a good desk. Idle time looks like waste.”</p>
+        <p>“And waiting work doesn’t look like anything,” you say. “It sits in an inbox. Nobody walks past an inbox and sees it.”</p>
+        <p>“Smallest model?” Hora asks.</p>
+        <p>“One desk,” Arthur says. “Dr Ellery.” Sam Ellery is the consultant who signs off every discharge from Ward 7 and the three other medical wards, working through the drafts the hospital’s software agents write. Arthur turns over the first of Priya’s pages and writes on the back, in pencil, in handwriting that was taught rather than grown: <span class="math">ρ ÷ (1 − ρ)</span>. “Drafts arrive when they arrive. Sign-offs take as long as they take, an hour on average. Busy over idle. Every telephone man knew that one.” He taps the pencilled printout. “Your figures say they arrive near enough at random, bar a lump after the morning ward round. Near enough will do for tonight.”</p>
+        <p>“Then Helen’s first question has an answer,” Hora says. “At 92% busy, a draft waits twelve and a half hours.”</p>
+        <p>Arthur doesn’t look up. He sets the cursor of the slide rule, moves the slide, and reads. “Twelve and a half until what?”</p>
+        <p>A pause, short by human standards and long by Hora’s. “Until it’s done. I gave you the time to done: the waiting plus the hour of sign-off itself. The wait before Dr Ellery starts is eleven and a half hours. I mixed the two.”</p>
+        <p>“And which will Helen think you meant?”</p>
+        <p>“Whichever one I didn’t. The model has to say which it shows, on the axis, in words. ‘Wait before sign-off starts.’”</p>
+        <p>“Eleven and a half,” Arthur says, reading off the rule, and he sounds pleased, though whether with Hora or with the slide rule you can’t tell.</p>
+        <p>Hora opens the rough page it made with Arthur one afternoon in Week 5, when he said they would do it properly at a table one evening. “This is the table,” Arthur says. The page has one slider, running from 50% to 99%, and a curve. The curve lies almost flat across most of the width and then, near the right-hand edge, stands up as if someone had taken hold of the end and bent it. You drag the slider to 80: four hours. To 90: nine. To 95: nineteen, the same nineteen you worked out five weeks ago with Mrs Halloran’s name attached to it. She is in Bed 12, and has been ready to go home since your first week.</p>
+        <p>Arthur takes the laptop from you, which he hasn’t done before, and drags the slider as far right as it will go. Ninety-nine per cent. The dot leaves the top of the chart and a label says <i>99 h</i>. “Four days,” he says, “for an hour’s work.” He pushes again, though the slider has stopped. “And at a hundred?”</p>
+        <p>“No answer,” Hora says. “At a hundred the queue never stops growing. The formula divides by nothing.”</p>
+        <p>“Good.” He hands the laptop back. “A model that gives you a number at a hundred per cent is lying to you.”</p>
+        <p>“Don’t show her the curve,” he says. “Not first. When I trained lads on traffic, we never showed them the table first. We asked them to guess how many lines a bigger exchange would need. Nearly all of them guessed a straight line: twice the calls, twice the lines. Then you showed them the table, where the big exchange gets by on far fewer than twice, and they never forgot it.” He looks at you over his glasses. “Show her the curve and she’ll nod. Let her guess first and she’ll remember being wrong.”</p>
+        <p>“A bet,” Hora says. “Before the reveal. And I’ll draw what she’d have guessed as a ghost line next to the real one, so the gap is on the screen and not just in her head.”</p>
+        <p>You think about the second question. “The letter says 85% for beds. Is that the same curve?”</p>
+        <p>Arthur makes a noise that in a less courteous man would be a snort. “Eighty-five per cent of what? You can’t run a ten-line exchange at the same load as a thousand-line one. Erlang worked that out before the First World War was over. A call that finds every line busy is lost. What happens to a patient who finds every bed full?”</p>
+        <p>“They wait on a trolley in the corridor.” You saw the corridor at two in the morning on your first night: eleven trolleys, nose to tail.</p>
+        <p>“Then your beds are lines. Small exchanges run emptier, big ones run fuller, and that’s arithmetic, not opinion. Somebody’s taken one exchange’s number and nailed it to every wall.”</p>
+        <p>“The 85% figure has a history,” Hora says. “I’ll look it up properly before I say where it came from. I’d rather not guess.”</p>
+        <p>Arthur sets down the slide rule, which you have learned means he’s about to tell you something that isn’t arithmetic. He turns over Priya’s second page and draws four boxes in a row: <i>Emergency department</i>, <i>Ward 7</i>, <i>Sign-off desk</i>, <i>Care homes</i>. Under them, arrows running right, labelled <i>requests</i>; above them, arrows running left, labelled <i>places</i>.</p>
+        <p>“I played a game like this on a management course, years ago. Beer, not beds. Four of us at a table, each with a stack of counters, each ordering from the one beside him, two weeks for an order to get there and two weeks for the beer to come back. And a rule: no talking.” He taps the last box. “I was the brewery. I made beer nobody wanted for six weeks and then nothing at all for ten. So did everyone else, in their way. By the end we were furious with each other, and nobody had done anything stupid.”</p>
+        <p>“The Beer Game,” Hora says. “It’s still played. The pattern it makes has a name: the bullwhip.”</p>
+        <p>“Your sign-off desk is one link,” Arthur says to you. “Helen will mend that link, and then she’ll find out about the others.”</p>
+        <p>By half past nine the tea is cold and the laptop holds the beginnings of three things: a bet card and a curve for the sign-off desk, a slider that changes the number of beds, and four boxes with arrows that don’t move yet. You drag the busy slider to 92% for Helen. Eleven and a half hours before sign-off starts. The dot sits well above the ghost line, which says under five.</p>
+        <p>Arthur watches the dot for a while.</p>
+        <p>“It gives us the right answer,” he says at last. “But we built it. I’m not sure that counts.”</p>
+        <p>“What would count?”</p>
+        <p>“The same answer from somebody who wasn’t at this table. Your chief executive. Ruth on Ward 7. The board.” He considers the laptop. “Your friend’s friends, the ones that write the drafts.”</p>
+        <p>“The agents,” Hora says. “That’s a test I can run.”</p>
+        <p>Arthur puts the slide rule back in its case and fastens the strap. “Then run it. In the exchange we never asked whether the engineers believed Erlang. We asked whether they all got the same number.”</p>
+    </section>
+
+    <!-- ===== PREMISES INTO CONSEQUENCES ===== -->
+    <section id="premises-into-consequences" aria-labelledby="premises-into-consequences-h">
+        <h2 id="premises-into-consequences-h">Premises into consequences</h2>
+        <p>An explorable is a shared model that anyone can change and watch respond, built so that everyone who changes it in the same way sees the same result. The idea is older than the web. In 1968 J. C. R. Licklider and Robert Taylor asked what people need in order to understand each other, and their answer was a medium: “a dynamic medium in which premises will flow into consequences”, and “a common medium that can be contributed to and experimented with by all”.<sup class="note-ref"><a href="#note-9-1" id="ref-9-1" aria-label="Note 1">1</a></sup> Forty-three years later Bret Victor gave the document form of it a name, the explorable explanation, and in 2024 he said what he had meant by it: an argument whose claims are backed by models a reader can change.<sup class="note-ref"><a href="#note-9-2" id="ref-9-2" aria-label="Note 2">2</a></sup></p>
+
+        <h3>Communication as cooperative modelling</h3>
+        <p>Licklider and Taylor’s essay, “The Computer as a Communication Device”, opens with a sentence that sounded like science fiction in 1968: “In a few years, men will be able to communicate more effectively through a machine than face to face.” The argument behind it has aged better. They define communication as “cooperative modeling”. Each person carries a model of the matter in hand, and two people can’t know they are “talking about the same thing” until they put their models outside their heads and compare them. A spoken explanation leaves each model where it was: the listener builds a version, the speaker assumes it matches, and neither sees the difference. That is the <a href="/glossary/#curse-of-knowledge">curse of knowledge</a>, which <a href="/chapters/1-the-amplifier/#the-tappers">Chapter 1’s tapping study</a> measured with songs drummed on a table.</p>
+        <p>A model on the table is different: both people can change it and watch what it does, and if one has misunderstood, the model shows it. Licklider and Taylor based their forecast on watching that happen in one of Douglas Engelbart’s meetings, where a team worked on the same material on screens. Engelbart’s 1962 report had already pictured the arrangement, a team in which “They can all work on the same symbol structure.”<sup class="note-ref"><a href="#note-9-3" id="ref-9-3" aria-label="Note 3">3</a></sup> What matters here is that Licklider and Taylor defined the medium by what it does to agreement.</p>
+        <p>Two phrases carry the definition. “Premises will flow into consequences” means you change an assumption and the consequence changes in front of you, with no step hidden in anyone’s head. “By all” means no single person owns the model. Together they describe the third <a href="/glossary/#rung">rung</a> of the book’s <a href="/glossary/#coordination-ladder">coordination ladder</a>, <a href="/glossary/#structural-salience">structural salience</a>: a structure in which the right reading is the obvious one, so people coordinate without first sharing every piece of background. <a href="/chapters/3-gravity/#the-coordination-ladder">Chapter 3 draws the ladder</a>, and <a href="/chapters/3-gravity/#gravity">gravity, the model case of structural salience</a>, shows the idea working for falling things: a builder with a spirit level, a child with a ball and a physicist all get the same answer. An explorable tries to do the same for things with no physical body, such as a <a href="/glossary/#queue">queue</a>, a supply chain or the beds of a hospital.</p>
+
+        <h3>The table before the screen</h3>
+        <p>Arthur’s green hardback is a model of the same kind, frozen. Erlang’s traffic tables, which telephone engineers used for decades (<a href="/chapters/4-appliances/#erlangs-exchange">Chapter 4 tells the history of Erlang’s exchange</a>), are premises already flowed into consequences and printed: so much traffic, so many lines, this chance of a lost call. An apprentice and a chief engineer who look up the same row get the same answer. That’s an <a href="/glossary/#appliance">appliance</a> in the book’s sense, expertise done once and handed to everyone. Its limit is the printer’s imagination. A table holds only the rows someone thought to print. What a computer adds is every row nobody printed, computed while you watch.</p>
+        <p>Seymour Papert made the same point about learning in 1980: “Anything is easy if you can assimilate it to your collection of models.” He wanted computers to be “objects-to-think-with”.<sup class="note-ref"><a href="#note-9-4" id="ref-9-4" aria-label="Note 4">4</a></sup> School studies of his Logo language in the 1980s gave mixed results on whether the learning carried over, so the larger hope is <a class="status status--contested" href="/glossary/#contested">contested</a>; the direction, living inside a model for a few minutes, is the one this chapter follows.</p>
+
+        <h3>What Victor meant</h3>
+        <p>Bret Victor’s essay “Explorable Explanations”, published on 10 March 2011, proposed three things: reactive documents, in which a reader changes the author’s assumptions and sees the consequences; explorable examples; and contextual information that appears where it’s needed. He wanted “text to be used as an environment to think in.” The phrase caught on, and over the next thirteen years it stretched, in Victor’s words, to mean “any article with interactive pictures”. In a postscript added in February 2024 he noted that “almost all of these articles are pedagogical”, and said what he had meant instead: “a written argument whose assertions are backed by explorable computational models”. A reader who doubted the argument could rebut it by changing the model.<sup class="note-ref"><a href="#note-9-2" id="ref-9-2b" aria-label="Note 2">2</a></sup></p>
+        <p>Victor’s original intent is close to this book’s definition, and the book claims the lineage directly. Helen’s letter from the ministry is an argument: senior clinicians’ time should be “95% productively utilised”. An explorable of the sign-off desk lets anyone on the board test that assertion by changing the one assumption that matters, how busy the desk is, and reading off the consequence. If the board still disagrees, the disagreement is about the model, where it can be examined, not about whose wording sounded better. The author’s own survey of the genre calls this “assumptions as handles”: the reader can disagree with the model itself as well as with the prose.<sup class="note-ref"><a href="#note-9-5" id="ref-9-5" aria-label="Note 5">5</a></sup></p>
+        <p>Victor also supplies the warning. In <i>Magic Ink</i>, a draft dated 2006, he argued that for information software “all interaction is essentially navigation around a data space”, called interactivity “a curse for users and a crutch for designers”, and gave a section the heading “Interaction considered harmful”. Designers, he said, should reach for interaction only after graphic design, history and context have failed.<sup class="note-ref"><a href="#note-9-6" id="ref-9-6" aria-label="Note 6">6</a></sup> The champion of interactive documents is also the sharpest critic of needless clicks, and both positions hold. A <a href="/glossary/#signpost">signpost</a> in a waiting room (<a href="/chapters/7-signposts/#what-a-signpost-does">Chapter 7 says what a signpost does</a>) and a <a href="/glossary/#guided-sequence">guided sequence</a> such as Priya’s nine steps (<a href="/chapters/8-guided-sequences/#nine-steps">the close of Chapter 8</a>) need no knob. The explorable earns its interaction at the <a href="/glossary/#core">core</a>, where the point is to let people test a model, which is why <a href="/chapters/6-who-lives-where/#the-expert-at-the-core">Chapter 6 puts the expert and the explorable there</a>.</p>
+
+        <h3>The same answer, or the same open question</h3>
+        <p>No model is right in every detail, and the model of the sign-off desk says in its caption what it gets wrong. The test of an explorable is that everyone who pushes on it with the same inputs gets the same output, and can see what it assumes. When a model can’t settle a question, as the model of beds later in this chapter can’t settle Port Hallam’s own bed target, everyone should see the same unresolved outcome: the same open question, in the same place, with the same missing number. That’s what structural salience offers a group facing a question nobody can answer yet, and it’s what <a href="/chapters/10-did-it-land/#the-same-reading-test">Chapter 10’s same-reading test</a> checks for.</p>
+    </section>
+
+    <!-- ===== ANATOMY ===== -->
+    <section id="anatomy-of-an-explorable" aria-labelledby="anatomy-of-an-explorable-h">
+        <h2 id="anatomy-of-an-explorable-h">The anatomy of an explorable</h2>
+        <p>A working explorable has seven parts, and each can be written down before anyone writes code: the misconception it corrects, the smallest model that breaks it, a prediction the model makes and the misconception doesn’t, a bet the reader places before seeing the answer, one knob, a takeaway that survives being said in one plain sentence, and an invariant, something the reader can predict afterwards without the model. The list comes from the explorable builder written for this book’s site, which keeps the parts in a short file called <code>core.yaml</code>.<sup class="note-ref"><a href="#note-9-5" id="ref-9-5b" aria-label="Note 5">5</a></sup> They are the seven questions Hora asked at Arthur’s kitchen table, and each answer can be checked by someone other than its author. Figure 9.1 sets them out for the sign-off desk.</p>
+
+        <figure class="fig" id="fig-9-1">
+            <div class="table-wrap">
+                <table>
+                <thead><tr><th>Part</th><th>The question it settles</th><th>The answer for the sign-off desk</th></tr></thead>
+                <tbody>
+                <tr><td>Misconception</td><td>What does the reader believe that isn’t so?</td><td>Keeping people nearly fully busy is efficient: a bit more busy means only a bit more waiting.</td></tr>
+                <tr><td>Minimal model</td><td>What is the smallest model that breaks the belief?</td><td>One desk, random arrivals, sign-offs averaging an hour: wait before work starts = ρ ÷ (1 − ρ) hours.</td></tr>
+                <tr><td>Surprising prediction</td><td>What does the model predict that the belief doesn’t?</td><td>From 80% to 90% busy the wait more than doubles, from 4 hours to 9; at 95% it roughly doubles again, to 19.</td></tr>
+                <tr><td>Bet</td><td>What will the reader commit to before seeing it?</td><td>“The team is now 90% busy. How long does a task wait now?” About 4½, 6 or 9 hours.</td></tr>
+                <tr><td>Knob</td><td>Which one thing may the reader change?</td><td>How busy the desk is, from 50% to 99%.</td></tr>
+                <tr><td>Takeaway</td><td>What sentence should the reader leave with?</td><td>“Keeping everyone nearly 100% busy doesn’t make work go faster. It makes work wait.”</td></tr>
+                <tr><td>Invariant</td><td>What can the reader predict afterwards, without the model?</td><td>That going from 90% to 95% busy roughly doubles the wait again.</td></tr>
+                </tbody>
+                </table>
+            </div>
+            <figcaption><span class="fig-num">Figure 9.1</span> An explorable is seven decisions you can write down before writing any code. Read each row from left to right: the part, the question it settles, and the answer chosen for the sign-off desk at Arthur’s kitchen table. Wording from the author’s specification; numbers from the model in Figure 9.2.</figcaption>
+        </figure>
+
+        <h3>Where the craft is</h3>
+        <p>The table holds the answers; a few details hold the craft. The misconception comes with its reason, and the builder’s file records why this one tempts: “Idle time is visible and looks like waste. Waiting work is invisible: it sits in inboxes, not on anyone’s calendar.” A good misconception comes from people who hold it. Arthur’s apprentices, guessing straight lines for the size of an exchange, gave him his; Helen’s letter gave this one. The minimal model is kept as small as it will go, because every extra moving part is another place where two readers can come away with different pictures. The bet’s wrong options come from the misconception itself, so that a sensible person could pick wrong: in the bet that opens <a href="#busier-means-slower">this chapter’s explorable of the sign-off desk</a>, “about 4½ hours” is exactly what the straight-line belief predicts. And there is one knob, because a second halves the reader’s attention; the cases at the model’s edge, such as more signers or steadier sign-offs, go into the caption.</p>
+        <p>The invariant is the test, and the part most often missing. The builder’s file states it as a sentence about the reader: “Reader can predict that going from 90% to 95% busy roughly doubles waiting again, without running the model.” If readers can do that afterwards, the explorable worked; if they can’t, it didn’t, however handsome it looks. That makes an explorable’s success measurable, and it’s the hinge between this chapter and <a href="/chapters/10-did-it-land/#bets-before-reveals">Chapter 10’s case for bets before reveals</a>.</p>
+
+        <h3>Build the object before you name it</h3>
+        <p>The builder’s file has a small, sharp note on one word. It lists “utilisation” with the connotation “efficiency, making good use of people”, and marks the effect of that connotation as “misleads”. The word carries the misconception inside it, so the explorable leads with plain words, “how busy the sign-off desk is”, and puts the technical name in brackets only after the curve is built. That follows the rule <a href="/chapters/3-gravity/#composed-meaning">Chapter 3 takes from the philosophy of names</a>: a name is a pointer, and it works only once the reader holds what it points at. From here on this chapter uses <a href="/glossary/#utilisation">utilisation</a> for the share of time a desk, a person or an agent is busy, now that you know where the word can lead.</p>
+
+        <h3>What the best-known explorables do</h3>
+        <p>Vi Hart and Nicky Case’s “Parable of the Polygons”, published in December 2014 and placed in the public domain, has all seven parts. Its misconception is that a divided town needs strongly prejudiced residents. Its minimal model is Thomas Schelling’s segregation model of 1971: shapes that move only “if less than 1/3 of my neighbors are like me”. Its surprising prediction is that this mild preference still produces a sharply divided board, and its knob, a bias slider, shows that lowering the bias afterwards doesn’t undo the division. Its takeaway is a single line: “Small individual bias can lead to large collective bias.”<sup class="note-ref"><a href="#note-9-7" id="ref-9-7" aria-label="Note 7">7</a></sup> It’s the same Schelling whose <a href="/chapters/3-gravity/#focal-points">focal points appear in Chapter 3</a>. A story about him, that he worked the model out by hand with coins on a board long before anyone made it clickable, is widely repeated but wasn’t pinned to a source for this book, so it stays <a class="status status--hearsay" href="/glossary/#hearsay">hearsay</a>.</p>
+        <p>Case’s “The Evolution of Trust” (July 2017) rebuilds Robert Axelrod’s tournaments of the repeated prisoner’s dilemma as a thirty-minute game. Its knob is noise. With a 5% chance of mistakes, a forgiving strategy Case calls “Copykitten”, which retaliates only after two cheats in a row, beats strict tit-for-tat, and <a href="/chapters/2-the-benefit-of-the-doubt/#forgiveness-in-noise">Chapter 2 uses the same result</a> for the benefit of the doubt. One design choice in it shows how seriously Case took the bet. He renamed tit-for-tat “Copycat”, by the account in the research for this book, so that players wouldn’t pick it just because they’d heard the famous name. A bet answered by reputation measures nothing.<sup class="note-ref"><a href="#note-9-8" id="ref-9-8" aria-label="Note 8">8</a></sup></p>
+        <p>Bartosz Ciechanowski sets the bar for craft. Since 2019 he has published eighteen long interactive articles, on gears, GPS, the mechanical watch, the bicycle, the airfoil and the Moon among others, at two to four a year, supported by readers’ donations.<sup class="note-ref"><a href="#note-9-9" id="ref-9-9" aria-label="Note 9">9</a></sup> Each rebuilds a familiar object from first principles with dozens of live figures. The rate is the point: it is what an explorable costs when one skilled person does all of it.</p>
+        <p>Case’s own method has three moves: make the reader love your question; climb from concrete play to the general idea, linking steps with “but” and “therefore” instead of “and then”; end with a sandbox, so the learner can go past the teacher.<sup class="note-ref"><a href="#note-9-10" id="ref-9-10" aria-label="Note 10">10</a></sup> This chapter’s first explorable follows him and the builder’s file: a bet, three guided steps, then a sandbox.</p>
+
+        <h3>Victor’s ladder of abstraction</h3>
+        <p>Case’s middle move borrows from Victor’s “Up and Down the Ladder of Abstraction” (October 2011): control each parameter, step up by drawing every outcome over one of them at once, then step down to a single concrete case. “The most powerful way to gain insight into a system,” Victor writes, “is by moving between levels of abstraction.”<sup class="note-ref"><a href="#note-9-11" id="ref-9-11" aria-label="Note 11">11</a></sup> His ladder runs from one case to all cases inside a model, unlike the book’s coordination ladder, whose five rungs are different ways people come to do the same thing. The explorable of the sign-off desk uses Victor’s three levels: one draft waiting in a queue, one desk at one level of busyness, and the whole curve across every level.</p>
+
+        <h3>What the anatomy rules out</h3>
+        <p>The seven parts rule out two common failures: the sandbox without a question, sliders nobody has a reason to move, which is Victor’s “crutch for designers”; and the point hidden behind a click, which most readers never make (<a href="/chapters/7-signposts/#myths-about-pictures">Chapter 7 tells how that finding turned into a myth</a>). So every explorable in this chapter also has a static version, computed from the same code, and readers who never touch a slider get the same answers as readers who do.</p>
+    </section>
+
+    <!-- ===== BUSIER MEANS SLOWER ===== -->
+    <section id="busier-means-slower" aria-labelledby="busier-means-slower-h">
+        <h2 id="busier-means-slower-h">Busier means slower</h2>
+        <p>At a single sign-off desk, waiting doesn’t rise in step with how busy the desk is. It stays low across most of the range and then climbs steeply as the desk approaches full, so the last few points of utilisation cost far more waiting than the first. This section’s explorable, built at Arthur’s kitchen table for Port Hallam’s board, follows the author’s specification field by field, so it starts with a bet, before any curve is shown.</p>
+
+        <aside class="bet" id="bet-9-1" aria-labelledby="bet-9-1-q">
+            <p class="bet-label">Bet 9.1</p>
+            <p class="bet-question" id="bet-9-1-q">A team is 80% busy, and a new task waits about 4 hours before anyone starts it. The team takes on more work and is now 90% busy. How long does a task wait now?</p>
+            <p class="bet-context">Picture Dr Ellery’s sign-off desk: drafts arrive at random, each sign-off takes about an hour on average, and the desk does one at a time.</p>
+            <ul class="bet-options">
+                <li><button type="button" class="bet-option">About 4½ hours</button></li>
+                <li><button type="button" class="bet-option">About 6 hours</button></li>
+                <li><button type="button" class="bet-option" data-answer>About 9 hours</button></li>
+            </ul>
+            <p class="bet-status" aria-live="polite"></p>
+            <details class="bet-reveal">
+                <summary>What happened</summary>
+                <p>About 9 hours. In the simplest model of one desk with random arrivals, the average wait before work starts is busy divided by spare, times the average job time. At 80% busy that’s 0.8 ÷ 0.2 = 4 hours. At 90% it’s 0.9 ÷ 0.1 = 9 hours: ten more points of busy, and the wait more than doubles. “About 4½ hours” is what you’d expect if waiting grew in step with busyness, which is the belief this explorable exists to break. “About 6 hours” is the cautious middle, and still a third short. The research for this book checked these numbers, and 19 hours at 95%, by calculation and by simulating 400,000 arrivals.<sup class="note-ref"><a href="#note-9-12" id="ref-9-12" aria-label="Note 12">12</a></sup> Hold one pattern for Figure 9.2: the spare time halved, from 20% to 10%, and the wait roughly doubled.</p>
+            </details>
+        </aside>
+
+        <p>Figure 9.2 walks you through three steps, at 80%, at 90% and then a prediction of your own for 95%, before it hands you the slider. The solid line is the model. The dashed one is the ghost of the misconception: a straight line that agrees with the model at 80% and then rises in step with busyness, as most people’s intuition does.</p>
+
+        <figure class="fig explorable" id="fig-9-2" data-explorable="ch9-busier-slower">
+            <p class="explorable-title">Busier means slower</p>
+            <div class="explorable-static">
+<svg width="640" height="330" class="fig-svg" viewBox="0 0 640 330" role="img" aria-labelledby="fig-9-2-st">
+<title id="fig-9-2-st">Average wait before sign-off starts against how busy the desk is: the curve stays low, then turns sharply upwards, passing 4 hours at 80%, 9 at 90% and 19 at 95%, while the straight-line guess barely rises.</title>
+<g transform="translate(54,18)">
+<line class="s-grid sw-1" x1="0" x2="570" y1="266" y2="266"/><text x="-8" y="270" text-anchor="end">0 h</text>
+<line class="s-grid sw-1" x1="0" x2="570" y1="213" y2="213"/><text x="-8" y="217" text-anchor="end">10 h</text>
+<line class="s-grid sw-1" x1="0" x2="570" y1="160" y2="160"/><text x="-8" y="164" text-anchor="end">20 h</text>
+<line class="s-grid sw-1" x1="0" x2="570" y1="106" y2="106"/><text x="-8" y="110" text-anchor="end">30 h</text>
+<line class="s-grid sw-1" x1="0" x2="570" y1="53" y2="53"/><text x="-8" y="57" text-anchor="end">40 h</text>
+<line class="s-grid sw-1" x1="0" x2="570" y1="0" y2="0"/><text x="-8" y="4" text-anchor="end">50 h</text>
+<text x="0" y="284" text-anchor="middle">0%</text><text x="114" y="284" text-anchor="middle">20%</text><text x="228" y="284" text-anchor="middle">40%</text><text x="342" y="284" text-anchor="middle">60%</text><text x="456" y="284" text-anchor="middle">80%</text><text x="570" y="284" text-anchor="middle">100%</text>
+<line class="s-line sw-1" x1="0" x2="570" y1="266" y2="266"/><line class="s-line sw-1" x1="0" x2="0" y1="0" y2="266"/>
+<text class="t-fg" x="285" y="304" text-anchor="middle">How busy the sign-off desk is (utilisation)</text>
+<text class="t-fg" x="-133" y="-40" transform="rotate(-90)" text-anchor="middle">Wait before sign-off starts</text>
+<path class="f-none s-muted sw-2 dash" d="M0,266L570,239"/>
+<path class="f-none s-info sw-3" d="M0,266L57,265L114,265L171,264L228,262L285,261L342,258L351,258L359,257L368,256L376,256L385,255L393,254L402,253L410,252L419,251L428,250L436,249L445,247L453,245L462,243L470,241L479,238L487,235L496,230L504,225L513,218L515,216L518,213L520,211L522,208L524,205L527,201L529,197L531,193L534,188L536,183L538,176L540,169L543,160L545,150L547,138L549,124L552,105L554,81L556,50L559,5"/>
+<text class="t-fg" x="205" y="246" text-anchor="middle">the straight-line guess</text>
+<text class="t-fg" x="538" y="85" text-anchor="end">the model: ρ ÷ (1 − ρ)</text>
+<line class="s-bad sw-2" x1="456" x2="456" y1="245" y2="245"/><circle class="f-muted s-bg sw-2" cx="456" cy="245" r="4.5"/><circle class="f-info s-bg sw-2" cx="456" cy="245" r="6"/><text class="t-strong" x="446" y="239" text-anchor="end">80%: 4 h</text>
+<line class="s-bad sw-2" x1="513" x2="513" y1="242" y2="218"/><circle class="f-muted s-bg sw-2" cx="513" cy="242" r="4.5"/><circle class="f-info s-bg sw-2" cx="513" cy="218" r="6"/><text class="t-strong" x="503" y="212" text-anchor="end">90%: 9 h</text>
+<line class="s-bad sw-2" x1="542" x2="542" y1="241" y2="165"/><circle class="f-muted s-bg sw-2" cx="542" cy="241" r="4.5"/><circle class="f-info s-bg sw-2" cx="542" cy="165" r="6"/><text class="t-strong" x="532" y="159" text-anchor="end">95%: 19 h</text>
+</g>
+</svg>
+<div class="table-wrap"><table>
+<caption>Computed from the model (one sign-off desk, random arrivals, sign-offs averaging 1 hour). “Guess” is the straight line that agrees with the model at 80%.</caption>
+<thead><tr><th>How busy</th><th class="num">Spare time</th><th class="num">Wait before sign-off starts</th><th class="num">The straight-line guess</th><th class="num">Drafts waiting</th></tr></thead>
+<tbody>
+<tr><td>50%</td><td class="num">50%</td><td class="num">1 h</td><td class="num">2.5 h</td><td class="num">0.5</td></tr>
+<tr><td>80%</td><td class="num">20%</td><td class="num">4 h</td><td class="num">4 h</td><td class="num">3.2</td></tr>
+<tr><td>85%</td><td class="num">15%</td><td class="num">5.7 h</td><td class="num">4.3 h</td><td class="num">4.8</td></tr>
+<tr><td>90%</td><td class="num">10%</td><td class="num">9 h</td><td class="num">4.5 h</td><td class="num">8.1</td></tr>
+<tr><td>92%</td><td class="num">8%</td><td class="num">11.5 h</td><td class="num">4.6 h</td><td class="num">10.6</td></tr>
+<tr><td>95%</td><td class="num">5%</td><td class="num">19 h</td><td class="num">4.8 h</td><td class="num">18</td></tr>
+<tr><td>98%</td><td class="num">2%</td><td class="num">49 h</td><td class="num">4.9 h</td><td class="num">48</td></tr>
+<tr><td>99%</td><td class="num">1%</td><td class="num">99 h</td><td class="num">5 h</td><td class="num">98</td></tr>
+</tbody></table></div>
+            </div>
+            <div class="explorable-live" hidden></div>
+            <figcaption><span class="fig-num">Figure 9.2</span> Keeping everyone nearly 100% busy doesn’t make work go faster. It makes work wait. Follow the three steps, predict the wait at 95% before you see it, then drag the slider: the dashed ghost is the straight-line guess, and the red gap is what it misses. Below, the same desk runs as a seeded simulation: press Play, skip ahead, or run it again with different random arrivals. The model is the single-server queue: one desk, drafts arriving at random, sign-off times varying at random around an hour, first come first served, averaged over a long run. More signers sharing one queue, or steadier sign-offs, would shorten the wait. The wait shown is before sign-off starts; add an hour for the time until a draft is done. Sources: the standard M/M/1 result, checked for this book by calculation and simulation; the explorable’s design from the author’s specification.<sup class="note-ref"><a href="#note-9-12" id="ref-9-12b" aria-label="Note 12">12</a></sup><sup class="note-ref"><a href="#note-9-5" id="ref-9-5c" aria-label="Note 5">5</a></sup></figcaption>
+        </figure>
+
+        <h3>Halve the slack, double the wait</h3>
+        <p>The formula is short enough to carry in your head. The average wait before work starts is ρ ÷ (1 − ρ) times the average job time, where ρ is the utilisation and 1 − ρ is the spare time: busy over spare. With sign-offs averaging an hour, 80% busy gives 0.8 ÷ 0.2 = 4 hours; 90% gives 0.9 ÷ 0.1 = 9; 95% gives 0.95 ÷ 0.05 = 19; 98% gives 49; and 99% gives 99, four days of waiting for a one-hour job.<sup class="note-ref"><a href="#note-9-12" id="ref-9-12c" aria-label="Note 12">12</a></sup> From 80% to 90% the wait is multiplied by 2.25, and from 90% to 95% by 2.11. Each time the spare time halves, the wait roughly doubles.</p>
+        <p>That sentence is the explorable’s invariant, and it makes the idea portable: to know that a desk going from 90% to 95% busy will roughly double its waits, you need only notice that its spare time has halved. Helen’s first question has the same kind of answer. At 92% busy the spare time is 8%, and 0.92 ÷ 0.08 = 11.5 hours, between the 9 hours the agents’ extra drafts produce and the 19 the ministry’s letter would. The queue grows the same way. The average number of drafts waiting, ρ² ÷ (1 − ρ), is 3.2 at 80% busy, 8.1 at 90% and about 18 at 95%.</p>
+
+        <div class="scene-beat">
+            <p>At ten past seven Dr Sam Ellery stops at the sign-off desk on the way out, coat already on, and you turn the laptop round. They read the bet twice and choose “about 6 hours”. Then they press Next, watch the dot climb to 9, and stand very still.</p>
+            <p>“I said six,” they say. “I’ve been living at nine for weeks, and I still said six.” They drag the slider to 95 without being asked, read 19, and drag it back to 90 as if that might help. “The letter calls this productive.”</p>
+            <p>“The letter is about your hours,” Hora says. “The model is about the drafts. Both are true at once.”</p>
+        </div>
+
+        <h3>The right worry, the wrong curve</h3>
+        <p>Practitioners have warned about this curve for decades, sometimes with the wrong word. Donald Reinertsen’s widely read <i>The Principles of Product Development Flow</i> gives, as principle Q3, “Capacity utilization increases queues exponentially”.<sup class="note-ref"><a href="#note-9-13" id="ref-9-13" aria-label="Note 13">13</a></sup> The worry is right and the word is wrong. An exponential curve grows by the same factor over every equal step and stays finite at every point. The queueing curve, 1 ÷ (1 − ρ), is hyperbolic: gentle over most of its range, then rising without any limit as the spare time approaches zero. At 100% busy the model has no answer at all, because the queue grows for ever. “Exponential” tells a reader that each extra point of busyness costs a bit more than the last; “hyperbolic” tells them the last few points cost more than all the others put together. An expert’s loose word, repeated, becomes the version most people carry: one way a statement picks up extra <a href="/glossary/#readings">readings</a> on its way out from the core (<a href="/chapters/5-the-bubble/#counting-readings">Chapter 5 counts them</a>).</p>
+
+        <h3>Which wait?</h3>
+        <p>Hora’s slip at the kitchen table is the commonest mistake with this model, so the explorable names its quantity on the axis. The wait before sign-off starts is 4, 9 and 19 hours at 80%, 90% and 95% busy; the time until a draft is done adds the hour of sign-off: 5, 10 and 20. <a href="/glossary/#littles-law">Little’s law</a>, which <a href="/chapters/3-gravity/#littles-law">Chapter 3 calls the gravity of queues</a>, checks either figure against a count: the average number of drafts at the desk equals the rate they arrive times the time each spends there. At 90% busy, drafts arrive at 0.9 an hour and each spends 10 hours at the desk, so 0.9 × 10 = 9 drafts are there on average, about eight waiting and nearly one being signed. Little’s law holds with almost no assumptions, which makes it a good check on any queueing model, this one included.<sup class="note-ref"><a href="#note-9-14" id="ref-9-14" aria-label="Note 14">14</a></sup></p>
+
+        <h3>What the model assumes, and where the edge begins</h3>
+        <p>The model is the core statement about queues, and its conditions have to travel with it: one server, random arrivals, job times that vary at random, a long run. Change any of these and the numbers change, though the shape survives as long as something still varies. That boundary is where the core of queueing’s <a href="/glossary/#context-bubble">context bubble</a> hands over to its <a href="/glossary/#edge">edge</a>, which <a href="/chapters/5-the-bubble/#the-queueing-bubble">Chapter 5’s explorable of the queueing bubble</a> walks through.</p>
+        <p>Two changes matter most at Port Hallam. The first is more servers drawing on one queue. At 95% busy, one server gives an average wait of 19 job-lengths; two servers sharing a single queue, each 95% busy, give about 9.3; ten give about 1.6; fifty give about 0.25. Those figures come from Erlang’s waiting formula, the one <a href="/chapters/4-appliances/#the-erlang-calculator">Chapter 4’s Erlang calculator</a> puts in your hands, and they explain why a big call centre can run hotter than a small team (<a href="/chapters/7-signposts/#the-other-lane">Chapter 7’s pooled queue</a> shows the effect at the supermarket).<sup class="note-ref"><a href="#note-9-15" id="ref-9-15" aria-label="Note 15">15</a></sup> The second change is <a href="/glossary/#variability">variability</a>. Kingman’s approximation multiplies busy-over-spare by a variability factor, which is 1 when arrivals and job times are as random as the model assumes and falls towards 0 as they become regular. With random arrivals and perfectly regular one-hour sign-offs the factor is a half, so the wait halves; with no variability anywhere there is no wait even at 99% busy.<sup class="note-ref"><a href="#note-9-16" id="ref-9-16" aria-label="Note 16">16</a></sup> Dr Ellery’s sign-offs run from twenty minutes to three hours, so the real desk’s numbers will differ from the model’s, though not its shape.</p>
+        <p>Reinertsen’s own conference slides show the curve with the conditions attached, in a footnote: “Assumes M/M/1/Infinite Queue”. When the chart is retold without the footnote, people apply it to fifty-person teams where it doesn’t hold.<sup class="note-ref"><a href="#note-9-17" id="ref-9-17" aria-label="Note 17">17</a></sup> Figure 9.2’s caption is its footnote, written out in words.</p>
+    </section>
+
+    <!-- ===== THE BEER GAME ===== -->
+    <section id="the-beer-game" aria-labelledby="the-beer-game-h">
+        <h2 id="the-beer-game-h">The Beer Game</h2>
+        <p>When each link in a chain orders against delays and sees only the requests of the link next to it, a small, steady rise in demand at the front becomes a boom and then a bust at the back. The pattern is called the bullwhip. MIT’s Beer Game has produced it in classrooms for decades, and Procter &amp; Gamble and Hewlett-Packard found it in their own order books. Nobody has to make a mistake for it to happen, which makes it a problem of <a href="/glossary/#common-knowledge">common knowledge</a> more than of competence. In the model built here for Port Hallam’s chain, letting every link see what the front door sees shrinks the whip a great deal without removing it.</p>
+
+        <h3>Four players and a rule against talking</h3>
+        <p>The game is credited to Jay Forrester’s group at MIT around 1960. Four players run a beer supply chain: a retailer, a wholesaler, a distributor and a factory. Each sees only the orders arriving from the player in front, and places their own orders with the player behind. Orders take two weeks to arrive and beer takes two weeks to come back. Only the retailer sees what customers buy. And nobody may talk.<sup class="note-ref"><a href="#note-9-18" id="ref-9-18" aria-label="Note 18">18</a></sup></p>
+        <p>John Sterman studied the game as an experiment. In a 1989 paper he reported that the players’ decisions “systematically diverge from optimal behavior”, and he explained them with an anchoring-and-adjustment rule: players start from the demand they expect and adjust towards the stock they want, while staying “insensitive to the feedbacks from their decisions to the environment”. The feedback most often ignored is beer already ordered and not yet received. Sterman’s paper wasn’t read in full for this book; its abstract and standard accounts of the game were.<sup class="note-ref"><a href="#note-9-18" id="ref-9-18b" aria-label="Note 18">18</a></sup></p>
+        <p>The game touches all three constraints that <a href="/chapters/1-the-amplifier/#the-amplifier">Chapter 1 sets on collaboration</a>. Keeping track of every order still in the pipe is more than one mind can carry: <a href="/glossary/#bounded-rationality">bounded rationality</a>. Each player knows only their own slice, and nobody knows what everyone knows: <a href="/chapters/1-the-amplifier/#constraint-two-common-knowledge">the common-knowledge constraint</a>. And the rule against talking is an <a href="/glossary/#imposed-ruleset">imposed ruleset</a> by design, closed to change by the players, which makes the game the cleanest classroom version of <a href="/chapters/1-the-amplifier/#constraint-three-imposed-rules">the third constraint, rules imposed from outside</a>.</p>
+
+        <h3>Nappies, printers and a jam with no cause</h3>
+        <p>In 1997 Hau Lee, V. Padmanabhan and Seungjin Whang described the same pattern in real companies. Procter &amp; Gamble looked at Pampers and found that retail sales varied only modestly, distributors’ orders swung more, and the company’s own orders to suppliers such as 3M swung most of all. Hewlett-Packard saw the same amplification running back from a reseller’s printer orders to its chip division. Procter &amp; Gamble named it the bullwhip effect.<sup class="note-ref"><a href="#note-9-19" id="ref-9-19" aria-label="Note 19">19</a></sup> Babies don’t use more nappies in some weeks than in others. The swings were made by the chain.</p>
+        <p>A physics experiment shows the same thing with no orders at all. In 2008 Yuki Sugiyama and colleagues asked twenty-two drivers to cruise at about 30 km/h, evenly spaced, round a 230-metre circular track. With no obstacle anywhere, a stop-and-go jam formed and travelled backwards round the circle at about 20 km/h, the speed of jams on real motorways. The authors’ conclusion: “a bottleneck is only a trigger and not the essential origin of a traffic jam.”<sup class="note-ref"><a href="#note-9-20" id="ref-9-20" aria-label="Note 20">20</a></sup> Nobody is to blame, and everyone is in the jam. That’s the bullwhip’s lesson too, and it changes what a fair-minded person should conclude when the next link behaves badly: if the structure makes the swings, extending the <a href="/glossary/#benefit-of-the-doubt">benefit of the doubt</a> is simply the accurate reading, as <a href="/chapters/2-the-benefit-of-the-doubt/#what-high-trust-means">Chapter 2’s account of high-trust collaboration</a> would predict.</p>
+
+        <div class="scene-beat">
+            <p>On Thursday night you play it at Arthur’s table with sugar cubes. Priya is the emergency department and you are Ward 7. Ruth Okafor, Ward 7’s charge nurse, who says she came for the biscuits, is the sign-off desk, and Arthur is the care homes. Hora deals the demand on your phone, which only Priya may look at. Nobody may talk. In the fourth round the demand goes up from three cubes to four and stays there. By the ninth round Ruth is asking Arthur for nine, and by the fourteenth Arthur has a heap of cubes in front of him the size of a fist and is asking for none.</p>
+            <p>“There,” he says, breaking the rule at last. “Now you’ve all been furious with me. Did anyone do anything stupid?”</p>
+            <p>Ruth looks at her slips of paper for a long moment. “No,” she says. “That’s what I don’t like about it.”</p>
+        </div>
+
+        <h3>Port Hallam’s chain</h3>
+        <p>Figure 9.3 plays the game with the hospital’s links, the chain Arthur drew on the back of Priya’s second page. Requests travel back along it and places come forward. The emergency department needs beds for the patients it admits, so it asks Ward 7. Ward 7 can free a bed only by discharging someone, so it asks the sign-off desk. The sign-off desk can discharge patients who need care only when a care home has a room, so it asks the care homes. The care homes ask for new rooms to be opened; those come from outside the chain and always arrive, late. Each link keeps a buffer of ready places, a week’s normal demand, and asks the link behind for more when it runs low. Requests take two weeks to arrive and places two weeks to come back, as in the original game.</p>
+        <p>Every link asks with the same rule, in the spirit of Sterman’s anchoring and adjustment:</p>
+        <ul>
+            <li>start from the demand you expect, a running average that moves 30% of the way towards the latest requests each week;</li>
+            <li>add a quarter of the gap between the buffer you want and the one you have;</li>
+            <li>add a quarter of the gap between what should be on its way and what is, counting only 30% of what you’ve already asked for.</li>
+        </ul>
+        <p>That last weight is the failing Sterman described, losing track of what’s in the pipe. The weights are this book’s choices, set to behave like a cautious person, not Sterman’s estimates, and the explorable lets you change the last. Every request is one place for one patient, the game’s simplification kept on purpose: most real patients go home and never need a care home, so read the chain as following the ones who do.</p>
+        <p>Then comes the winter surge. In week 4, demand at the front door rises from about 12 places a week to about 16, a third more, and stays there, with an everyday wobble of a place or two either way.</p>
+
+        <aside class="bet" id="bet-9-2" aria-labelledby="bet-9-2-q">
+            <p class="bet-label">Bet 9.2</p>
+            <p class="bet-question" id="bet-9-2-q">Demand at Port Hallam’s front door rises from about 12 places a week to about 16 and stays there. The care homes, at the far end of the chain, see only what the sign-off desk asks them for. In their busiest week, how many new rooms do the care homes ask for?</p>
+            <p class="bet-context">Every link uses the same sensible rule, and nobody makes a mistake.</p>
+            <ul class="bet-options">
+                <li><button type="button" class="bet-option">About 16, the surge passed along</button></li>
+                <li><button type="button" class="bet-option">About 25</button></li>
+                <li><button type="button" class="bet-option" data-answer>About 45</button></li>
+            </ul>
+            <p class="bet-status" aria-live="polite"></p>
+            <details class="bet-reveal">
+                <summary>What happened</summary>
+                <p>About 45. In the model’s default run, front-door demand never goes above 19 in a week, but each link further back asks for more than the one before it: the emergency department for up to 20 places, Ward 7 for up to 24, the sign-off desk for up to 34, and the care homes for up to 45 new rooms, nearly three times the new level of demand. Then the care homes, holding rooms nobody has come for, ask for no new rooms at all in 13 of the 40 weeks. Each link reacts sensibly to what it can see; what it can’t see is how much is already on its way. Over 200 runs with different week-to-week wobbles, the care homes’ peak stayed between 38 and 60 in eight runs out of ten and never fell below 30. “About 16” is what a chain of perfect relays would pass on.</p>
+            </details>
+        </aside>
+
+        <figure class="fig explorable" id="fig-9-3" data-explorable="ch9-beer-game">
+            <p class="explorable-title">The Beer Game, played as Port Hallam’s chain</p>
+            <div class="explorable-static">
+<svg width="640" height="506" class="fig-svg" viewBox="0 0 640 506" role="img" aria-labelledby="fig-9-3-st">
+<title id="fig-9-3-st">Four small charts, one per link: front-door demand rises from 12 to about 16 places a week, but each link further back swings harder, and the care homes ask for up to 45 new rooms in a week, then none for 13 weeks.</title>
+<text class="t-strong" x="40" y="22">Emergency department</text><text class="t-fg" x="630" y="22" text-anchor="end">asks for up to 20</text>
+<line class="s-grid sw-1" x1="40" x2="630" y1="116" y2="116"/><text class="t-small" x="34" y="120" text-anchor="end">0</text><line class="s-grid sw-1" x1="40" x2="630" y1="74" y2="74"/><text class="t-small" x="34" y="78" text-anchor="end">30</text><line class="s-grid sw-1" x1="40" x2="630" y1="32" y2="32"/><text class="t-small" x="34" y="36" text-anchor="end">60</text><line class="s-line sw-1 dash" x1="101" x2="101" y1="116" y2="32"/>
+<path class="f-none s-muted sw-2" d="M40,101L55,98L70,101L85,99L101,95L116,95L131,92L146,94L161,95L176,92L191,98L206,94L222,94L237,95L252,92L267,95L282,92L297,95L312,95L327,94L343,95L358,92L373,91L388,94L403,95L418,94L433,89L448,92L464,95L479,95L494,95L509,94L524,94L539,94L554,91L569,95L585,96L600,94L615,95L630,94"/>
+<path class="f-none s-info sw-2" d="M40,99L55,98L70,99L85,99L101,96L116,94L131,91L146,89L161,89L176,88L191,92L206,91L222,91L237,91L252,91L267,92L282,91L297,92L312,94L327,95L343,95L358,94L373,92L388,94L403,96L418,96L433,94L448,94L464,94L479,95L494,95L509,95L524,95L539,94L554,92L569,94L585,95L600,95L615,95L630,95"/>
+<text class="t-strong" x="40" y="140">Ward 7</text><text class="t-fg" x="630" y="140" text-anchor="end">asks for up to 24</text>
+<line class="s-grid sw-1" x1="40" x2="630" y1="234" y2="234"/><text class="t-small" x="34" y="238" text-anchor="end">0</text><line class="s-grid sw-1" x1="40" x2="630" y1="192" y2="192"/><text class="t-small" x="34" y="196" text-anchor="end">30</text><line class="s-grid sw-1" x1="40" x2="630" y1="150" y2="150"/><text class="t-small" x="34" y="154" text-anchor="end">60</text><line class="s-line sw-1 dash" x1="101" x2="101" y1="234" y2="150"/>
+<path class="f-none s-muted sw-2" d="M40,219L55,216L70,219L85,217L101,213L116,213L131,210L146,212L161,213L176,210L191,216L206,212L222,212L237,213L252,210L267,213L282,210L297,213L312,213L327,212L343,213L358,210L373,209L388,212L403,213L418,212L433,207L448,210L464,213L479,213L494,213L509,212L524,212L539,212L554,209L569,213L585,214L600,212L615,213L630,212"/>
+<path class="f-none s-info sw-2" d="M40,216L55,216L70,216L85,216L101,216L116,216L131,214L146,212L161,209L176,205L191,202L206,200L222,202L237,202L252,202L267,202L282,202L297,203L312,203L327,205L343,206L358,209L373,213L388,217L403,223L418,224L433,224L448,224L464,221L479,217L494,214L509,213L524,212L539,212L554,212L569,210L585,210L600,210L615,210L630,210"/>
+<text class="t-strong" x="40" y="258">Sign-off desk</text><text class="t-fg" x="630" y="258" text-anchor="end">asks for up to 34</text>
+<line class="s-grid sw-1" x1="40" x2="630" y1="352" y2="352"/><text class="t-small" x="34" y="356" text-anchor="end">0</text><line class="s-grid sw-1" x1="40" x2="630" y1="310" y2="310"/><text class="t-small" x="34" y="314" text-anchor="end">30</text><line class="s-grid sw-1" x1="40" x2="630" y1="268" y2="268"/><text class="t-small" x="34" y="272" text-anchor="end">60</text><line class="s-line sw-1 dash" x1="101" x2="101" y1="352" y2="268"/>
+<path class="f-none s-muted sw-2" d="M40,337L55,334L70,337L85,335L101,331L116,331L131,328L146,330L161,331L176,328L191,334L206,330L222,330L237,331L252,328L267,331L282,328L297,331L312,331L327,330L343,331L358,328L373,327L388,330L403,331L418,330L433,325L448,328L464,331L479,331L494,331L509,330L524,330L539,330L554,327L569,331L585,332L600,330L615,331L630,330"/>
+<path class="f-none s-info sw-2" d="M40,334L55,334L70,334L85,332L101,332L116,332L131,332L146,332L161,332L176,330L191,327L206,321L222,316L237,311L252,309L267,309L282,307L297,306L312,304L327,306L343,309L358,314L373,320L388,328L403,339L418,351L433,352L448,352L464,352L479,352L494,352L509,352L524,352L539,344L554,337L569,331L585,327L600,323L615,321L630,320"/>
+<text class="t-strong" x="40" y="376">Care homes</text><text class="t-fg" x="630" y="376" text-anchor="end">ask for up to 45</text>
+<line class="s-grid sw-1" x1="40" x2="630" y1="470" y2="470"/><text class="t-small" x="34" y="474" text-anchor="end">0</text><line class="s-grid sw-1" x1="40" x2="630" y1="428" y2="428"/><text class="t-small" x="34" y="432" text-anchor="end">30</text><line class="s-grid sw-1" x1="40" x2="630" y1="386" y2="386"/><text class="t-small" x="34" y="390" text-anchor="end">60</text><line class="s-line sw-1 dash" x1="101" x2="101" y1="470" y2="386"/>
+<path class="f-none s-muted sw-2" d="M40,455L55,452L70,455L85,453L101,449L116,449L131,446L146,448L161,449L176,446L191,452L206,448L222,448L237,449L252,446L267,449L282,446L297,449L312,449L327,448L343,449L358,446L373,445L388,448L403,449L418,448L433,443L448,446L464,449L479,449L494,449L509,448L524,448L539,448L554,445L569,449L585,450L600,448L615,449L630,448"/>
+<path class="f-none s-info sw-2" d="M40,452L55,452L70,452L85,450L101,450L116,449L131,449L146,449L161,449L176,449L191,449L206,448L222,445L237,439L252,431L267,422L282,415L297,411L312,408L327,407L343,407L358,410L373,414L388,422L403,434L418,446L433,463L448,470L464,470L479,470L494,470L509,470L524,470L539,470L554,470L569,470L585,470L600,470L615,470L630,470"/>
+<text class="t-small" x="40" y="496" text-anchor="middle">week 0</text><text class="t-small" x="191" y="496" text-anchor="middle">10</text><text class="t-small" x="343" y="496" text-anchor="middle">20</text><text class="t-small" x="494" y="496" text-anchor="middle">30</text><text class="t-small" x="630" y="496" text-anchor="middle">39</text>
+<text class="t-small" x="105" y="44">surge</text>
+</svg>
+<div class="table-wrap"><table>
+<caption>Computed from the model, default run (the same week-to-week wobble in every row). Peaks are the most places asked for in any one week; front-door demand peaked at 19.</caption>
+<thead><tr><th>Setting</th><th class="num">Emergency department</th><th class="num">Ward 7</th><th class="num">Sign-off desk</th><th class="num">Care homes</th><th class="num">Weeks care homes asked for nothing</th></tr></thead>
+<tbody>
+<tr><td>Board off, counting 30% of what is on its way (the default)</td><td class="num">20</td><td class="num">24</td><td class="num">34</td><td class="num">45</td><td class="num">13</td></tr>
+<tr><td>Shared board on</td><td class="num">20</td><td class="num">20</td><td class="num">21</td><td class="num">22</td><td class="num">0</td></tr>
+<tr><td>Board off, counting everything on its way</td><td class="num">19</td><td class="num">22</td><td class="num">27</td><td class="num">32</td><td class="num">0</td></tr>
+<tr><td>Both: shared board and counting everything</td><td class="num">19</td><td class="num">20</td><td class="num">20</td><td class="num">20</td><td class="num">0</td></tr>
+</tbody></table></div>
+            </div>
+            <div class="explorable-live" hidden></div>
+            <figcaption><span class="fig-num">Figure 9.3</span> When each link sees only the requests of the link in front, a one-third rise in demand becomes a swing of nearly three times at the far end, then a bust: in the default run the care homes ask for up to 45 new rooms a week, then for none in 13 weeks. Each panel is one link: grey is front-door demand, blue is what that link asks the next one for. Turn on the shared board to let every link forecast from front-door demand; raise the slider to make each link count more of what it has already asked for; Run again draws a new wobble; the names menu swaps in the original game’s retailer, wholesaler, distributor and factory. The model: four links, two-week delays each way, a buffer of one week’s demand, and anchoring and adjustment with this book’s weights (forecast 30%, gap correction 25%, pipeline counted at 30%). It illustrates the mechanism; it doesn’t forecast any real hospital. Sources: the game’s rules and Sterman’s account of players, as reported.<sup class="note-ref"><a href="#note-9-18" id="ref-9-18c" aria-label="Note 18">18</a></sup></figcaption>
+        </figure>
+
+        <h3>What the shared board does</h3>
+        <p>The obvious fix is to let every link see what the front door sees: a shared board like <a href="/chapters/3-gravity/#the-board-on-the-wall">the one that went up on Ward 7’s wall in Chapter 3</a>, but for the whole chain. In the model it helps a great deal. With the board on, every link forecasts from front-door demand, and in the default run the care homes’ busiest week falls from 45 new rooms to 22, with no weeks of asking for nothing; over 200 runs the board-on peak stayed between 21 and 24 in eight runs out of ten. The whip doesn’t vanish, though. The care homes still overshoot the new demand of 16, and later dip as low as 12 while their extra rooms are used up, because each link still corrects its own buffer and still counts only 30% of what is already on its way.</p>
+        <p>Counting what’s on its way helps by a different route: with the board off but every link counting all it has asked for, the care homes’ peak is 32. With both, the peak is 20 and the low point 16, and the chain passes the surge along almost as cleanly as a relay. The table under Figure 9.3’s static version lists all four settings.</p>
+        <p>Real players are less tidy than the model’s links. Croson and colleagues, in work from 2005 that Wikipedia’s article on the game reports and this book hasn’t read, found that giving players perfect information didn’t fully fix how the team performed.<sup class="note-ref"><a href="#note-9-21" id="ref-9-21" aria-label="Note 21">21</a></sup> That fits the model, and it reads naturally in the book’s terms (the reading is the book’s, not theirs). A number every link can see is shared information: each holds the same fact, but none knows what the others will do with it, so each still orders against a guess. In the model, what stops the whip is a rule every link uses and can count on every other link using: forecast from the front door, and count what’s already on its way. That is a structure, the third rung of the coordination ladder, and it’s why the explorable puts the board and the rule on one screen for everyone at once.</p>
+        <p>The far end of Port Hallam’s chain is the care homes. When one link of a chain speeds up, the slowest link left sets the pace, which is <a href="/chapters/11-edges-move/#the-bottleneck-moves">the subject of Chapter 11’s moving bottleneck</a>.</p>
+    </section>
+
+    <!-- ===== THE 85% RULE ===== -->
+    <section id="the-eighty-five-percent-rule" aria-labelledby="the-eighty-five-percent-rule-h">
+        <h2 id="the-eighty-five-percent-rule-h">The 85% rule</h2>
+        <p>The rule that hospital beds should be no more than 85% full is not a law of nature. It began as the result for one simulated 200-bed hospital in 1999, hardened into a target applied to hospitals and wards of every size, and reached Port Hallam in Helen’s letter from the ministry. Erlang’s loss formula shows why no single number can fit. To give arriving patients the same small chance of finding no bed, a small ward has to run emptier than a large one, and a large hospital that pools its beds can run fuller than 85% with less risk than a small ward running below it.</p>
+
+        <h3>One hospital, simulated</h3>
+        <p>The figure comes from a paper in the <i>BMJ</i> of 17 July 1999 by Adrian Bagust, Michael Place and John Posnett. They simulated one hypothetical English hospital with a pool of 200 beds for emergency admissions, at different average occupancies, and worded their finding carefully: “Risks are discernible when average bed occupancy rates exceed about 85%.” At 85% their model hospital was short of beds on about four days a year; above 90% it had regular “bed crises”. England’s acute hospitals were then averaging 78.9%. Their model also found that the size of the pool mattered, though only below about 150 beds, so the authors themselves never claimed one number for every ward.<sup class="note-ref"><a href="#note-9-22" id="ref-9-22" aria-label="Note 22">22</a></sup></p>
+
+        <h3>How a finding became a rule</h3>
+        <p>The conditions fell away as the number travelled. In Australia, emergency-medicine bodies took up 85% as a general target, and a 2004 position paper from the Australasian College for Emergency Medicine attributed the figure to Erlang. In 2010 Christopher Bain, Peter Taylor, Geoff McDonnell and Andrew Georgiou wrote in the <i>Medical Journal of Australia</i> that the idea of one safe occupancy for all situations was “a simplistic interpretation”, and that “no professional queueing theorist would support” it. Their critics replied in the same journal, and the argument is still live: <a class="status status--contested" href="/glossary/#contested">contested</a>. Both sides agree that hospitals need slack.<sup class="note-ref"><a href="#note-9-23" id="ref-9-23" aria-label="Note 23">23</a></sup></p>
+        <p>By the time the number reached Helen’s desk it was an imposed ruleset in exactly the book’s sense: set from outside, with its reasons left behind, and not open to change at her level, which is how <a href="/chapters/1-the-amplifier/#constraint-three-imposed-rules">Chapter 1 defines the third constraint on collaboration</a>. The letter pairs it with the 95% target for clinicians’ time, so Port Hallam is asked to keep its senior doctors nearly full and its beds comfortably empty, each by a single number. Neither number is foolish. The 85% figure is a finding about one place with its conditions taken off, and the 95% target, wherever it came from, makes the same move: one number for every desk.</p>
+
+        <aside class="bet" id="bet-9-3" aria-labelledby="bet-9-3-q">
+            <p class="bet-label">Bet 9.3</p>
+            <p class="bet-question" id="bet-9-3-q">Ward 7 has 28 beds. Suppose it does exactly what the letter asks and averages 85% full. How often does a patient arriving for Ward 7 find every bed already taken?</p>
+            <p class="bet-context">Patients arrive at random and stay for varying times.</p>
+            <ul class="bet-options">
+                <li><button type="button" class="bet-option">Almost never: under 1 in 100</button></li>
+                <li><button type="button" class="bet-option">About 1 in 20</button></li>
+                <li><button type="button" class="bet-option" data-answer>About 1 in 8</button></li>
+            </ul>
+            <p class="bet-status" aria-live="polite"></p>
+            <details class="bet-reveal">
+                <summary>What happened</summary>
+                <p>About 1 in 8. Erlang’s loss formula, the one telephone engineers used to count lost calls, gives 11.8% for a 28-bed ward averaging 85% full: about one moment in eight, every bed is taken, and a patient who arrives then has nowhere to go. A 10-bed unit at the same 85% is full about a third of the time; a 300-bed hospital pooling all its beds, about 1 time in 1,800. Same average, three different worlds, because random arrivals and departures don’t even out over a few beds the way they do over hundreds. The model has no weekday or seasonal pattern; real hospitals have both, which makes things worse.<sup class="note-ref"><a href="#note-9-24" id="ref-9-24" aria-label="Note 24">24</a></sup></p>
+            </details>
+        </aside>
+
+        <h3>Erlang’s lines, Port Hallam’s beds</h3>
+        <p>Arthur’s leap at the kitchen table, from telephone lines to beds, is exact. Erlang’s 1917 loss formula gives the share of calls that find every line busy from just two numbers: how many lines there are, and the traffic offered to them, which is the rate of calls times the average length of a call.<sup class="note-ref"><a href="#note-9-15" id="ref-9-15b" aria-label="Note 15">15</a></sup> Swap lines for beds and calls for patients and nothing else changes: the traffic becomes admissions times average stay, and the formula gives the share of arriving patients who find every bed taken. Occupancy is the average number of beds full divided by the number of beds. Turned round, the formula answers the question the letter skipped: for a ward of a given size, how full can it run on average before more than, say, 1 in 20 arriving patients find no bed?</p>
+        <p>The answers, computed with the same code as Figure 9.4, are these. Allowing 1 in 20 to find no bed, a 10-bed unit can average about 59% full, Ward 7’s 28 beds about 78%, a 50-bed pool about 85%, a 200-bed pool about 94%, and Port Hallam’s 300 beds, if they were one pool, about 96%. The single 85% line crosses the curve at 52 beds. Below that size, 85% is too full; above it, 85% leaves empty beds that could have been used. With the stricter standard of 1 in 100, the crossing moves to 121 beds, not far from the 150 below which Bagust’s model found that size mattered.<sup class="note-ref"><a href="#note-9-24" id="ref-9-24b" aria-label="Note 24">24</a></sup></p>
+
+        <figure class="fig explorable" id="fig-9-4" data-explorable="ch9-bed-occupancy">
+            <p class="explorable-title">How full is safe?</p>
+            <div class="explorable-static">
+<svg width="640" height="310" class="fig-svg" viewBox="0 0 640 310" role="img" aria-labelledby="fig-9-4-st">
+<title id="fig-9-4-st">The safe average occupancy rises with the number of beds: with 1 in 20 arrivals allowed to find no bed, about 59% for 10 beds, 78% for 28, 94% for 200 and 96% for 300, crossing the single 85% rule at about 52 beds.</title>
+<g transform="translate(54,18)">
+<line class="s-grid sw-1" x1="0" x2="570" y1="246" y2="246"/><text x="-8" y="250" text-anchor="end">40%</text>
+<line class="s-grid sw-1" x1="0" x2="570" y1="205" y2="205"/><text x="-8" y="209" text-anchor="end">50%</text>
+<line class="s-grid sw-1" x1="0" x2="570" y1="164" y2="164"/><text x="-8" y="168" text-anchor="end">60%</text>
+<line class="s-grid sw-1" x1="0" x2="570" y1="123" y2="123"/><text x="-8" y="127" text-anchor="end">70%</text>
+<line class="s-grid sw-1" x1="0" x2="570" y1="82" y2="82"/><text x="-8" y="86" text-anchor="end">80%</text>
+<line class="s-grid sw-1" x1="0" x2="570" y1="41" y2="41"/><text x="-8" y="45" text-anchor="end">90%</text>
+<line class="s-grid sw-1" x1="0" x2="570" y1="0" y2="0"/><text x="-8" y="4" text-anchor="end">100%</text>
+<text x="0" y="264" text-anchor="middle">10</text><text x="101" y="264" text-anchor="middle">20</text><text x="235" y="264" text-anchor="middle">50</text><text x="335" y="264" text-anchor="middle">100</text><text x="436" y="264" text-anchor="middle">200</text><text x="570" y="264" text-anchor="middle">500</text>
+<line class="s-line sw-1" x1="0" x2="570" y1="246" y2="246"/><line class="s-line sw-1" x1="0" x2="0" y1="0" y2="246"/>
+<text class="t-fg" x="285" y="284" text-anchor="middle">Beds in the pool (log scale)</text>
+<text class="t-fg" x="-123" y="-40" transform="rotate(-90)" text-anchor="middle">Safe average occupancy</text>
+<line class="s-muted sw-2 dash" x1="0" x2="570" y1="62" y2="62"/><text class="t-fg" x="4" y="55">the single rule: 85% for every size</text>
+<path class="f-none s-brand sw-2 dash" d="M0,229L27,211L49,197L68,185L86,175L101,166L115,158L128,151L139,145L150,140L160,135L183,124L202,116L219,108L235,102L248,97L261,92L303,78L335,69L362,62L385,56L404,52L421,48L436,45L469,39L496,35L518,32L537,29L555,27L570,25L570,25"/>
+<path class="f-none s-info sw-3" d="M0,168L27,152L49,139L68,129L86,120L101,113L115,107L128,101L139,96L150,92L160,88L183,80L202,73L219,68L235,63L248,59L261,56L303,46L335,39L362,34L385,31L404,28L421,25L436,23L469,20L496,17L518,15L537,14L555,12L570,11L570,11"/>
+<text class="t-brand" x="49" y="215">1 in 100 may find no bed</text>
+<text class="t-fg" x="14" y="147">1 in 20 may find no bed</text>
+<line class="s-line sw-1 dash" x1="240" x2="240" y1="62" y2="246"/><text class="t-small" x="246" y="238">← below 52 beds, 85% is too full</text>
+<circle class="f-info s-bg sw-2" cx="150" cy="92" r="6"/><text class="t-strong" x="160" y="80" text-anchor="start">Ward 7, 28 beds: 77.6%</text>
+<circle class="f-info s-bg sw-2" cx="496" cy="17" r="6"/><text class="t-strong" x="486" y="5" text-anchor="end">Port Hallam, 300 beds: 95.8%</text>
+</g>
+</svg>
+<div class="table-wrap"><table>
+<caption>Computed from Erlang’s loss formula (random arrivals and stays; a patient who finds every bed full is turned away). Occupancy is the average number of beds full divided by the number of beds.</caption>
+<thead><tr><th class="num">Beds</th><th class="num">Safe occupancy, 1 in 100 find no bed</th><th class="num">Safe occupancy, 1 in 20 find no bed</th><th>At 85% occupancy, share who find no bed</th></tr></thead>
+<tbody>
+<tr><td class="num">10</td><td class="num">44.2%</td><td class="num">59%</td><td>32.7%, about 1 in 3</td></tr>
+<tr><td class="num">28 (Ward 7)</td><td class="num">65.9%</td><td class="num">77.6%</td><td>11.8%, about 1 in 8</td></tr>
+<tr><td class="num">50</td><td class="num">75%</td><td class="num">84.6%</td><td>5.3%, about 1 in 20</td></tr>
+<tr><td class="num">100</td><td class="num">83.2%</td><td class="num">90.5%</td><td>1.5%, about 1 in 65</td></tr>
+<tr><td class="num">200</td><td class="num">89%</td><td class="num">94.3%</td><td>0.25%, about 1 in 400</td></tr>
+<tr><td class="num">300 (Port Hallam)</td><td class="num">91.5%</td><td class="num">95.8%</td><td>0.055%, about 1 in 1,800</td></tr>
+<tr><td class="num">500</td><td class="num">93.9%</td><td class="num">97.2%</td><td>0.003%, fewer than 1 in 10,000</td></tr>
+</tbody></table></div>
+            </div>
+            <div class="explorable-live" hidden></div>
+            <figcaption><span class="fig-num">Figure 9.4</span> Safe occupancy depends on size: small wards must run emptier and big pooled hospitals can run fuller, so one number can’t fit both. Drag the number of beds or press a preset, and choose how many arriving patients may find no bed. The dashed line is the single 85% rule; the dot is the highest average occupancy that meets your standard. The second chart holds the pool at the letter’s 85% and shows how often each number of beds is full; red is every bed taken. The model is Erlang’s loss formula: random arrivals, varying stays, and a patient who finds every bed full is turned away. It has no weekdays, winters or corridors, all of which make real hospitals worse, so its safe levels are upper limits. Sources: Erlang’s formula, computed for this book and matching the research’s own calculation.<sup class="note-ref"><a href="#note-9-24" id="ref-9-24c" aria-label="Note 24">24</a></sup></figcaption>
+        </figure>
+
+        <h3>Why big pools can run fuller</h3>
+        <p>The reason is the one behind <a href="/chapters/7-signposts/#the-other-lane">Chapter 7’s single queue at the supermarket</a>. Random arrivals and departures make the number of beds in use swing about its average, but the swing grows only with the square root of the pool’s size, while the number of spare beds grows in proportion to it. At 85%, a 300-bed pool averaging 255 patients swings by about 16 beds either way, roughly a third of its 45 spare beds. A 28-bed ward averaging 24 swings by about three, most of its four spare beds, and the swings it would make past its last bed are the patients it turns away. The lower chart in Figure 9.4 shows it: at the same 85%, Ward 7’s spread of beds in use runs right up against its last bed, while a 300-bed pool’s sits well clear of its own.</p>
+
+        <div class="scene-beat">
+            <p>Priya Nair tries the bed explorable in her office the next morning, between two phone calls about trolleys. She starts at 300 beds, where the dot sits above the dashed line, and nods: the hospital-wide number in her spreadsheet looks fine. Then she drags the slider down to 28. The dot slides under the line and keeps going.</p>
+            <p>“So the letter’s number is too full for Ward 7 and too cautious for the hospital,” she says. “Both at once.”</p>
+            <p>“If the hospital were one pool,” Hora says. “It isn’t. A bed on one specialty’s ward can’t always take another’s patient. How much of Port Hallam behaves like one pool is the number the model can’t give you.”</p>
+            <p>Priya looks at the screen for a moment, then opens a new tab in her spreadsheet and types a heading: <i>Which beds can lend to which.</i></p>
+        </div>
+
+        <h3>What the model leaves out</h3>
+        <p>Erlang’s formula carries conditions. It assumes patients arrive at random at a steady rate, but real hospitals have weekly and seasonal patterns, more admissions on some days and fewer discharges on others. That is why the story the porter Tomasz Wójcik tells in the lift, that Ward 7 always fills on Mondays, turns out <a href="/chapters/5-the-bubble/#stories-in-the-lift">partly true</a>. Every such pattern pushes the safe levels below the formula’s. It assumes a patient who finds no bed is turned away and gone, when real patients wait on trolleys in the corridor or go to another ward, pooling by improvisation at a cost the formula doesn’t count. And it treats a hospital as one pool when it is several.</p>
+        <p>So the model gives the board one settled answer and one open question. One number cannot fit a 10-bed unit and a 300-bed pool: that’s settled, for anyone who drags the slider. What Port Hallam’s own number should be depends on how much of the hospital pools, and the model shows that to be the decisive missing figure without being able to supply it. Priya’s new tab is the first attempt to measure it.</p>
+    </section>
+
+    <!-- ===== DOES INTERACTIVITY HELP ===== -->
+    <section id="does-interactivity-help" aria-labelledby="does-interactivity-help-h">
+        <h2 id="does-interactivity-help-h">Does interactivity help?</h2>
+        <p>The evidence that interactivity by itself helps people understand is thin. The best-supported piece is asking people to predict before they see the answer. Animation alone shows no reliable benefit over a good static picture, and most readers never touch optional controls. So an explorable has to carry its main point in static text and pictures, and save interaction for the one thing only interaction can do: let a reader test the model for themselves.</p>
+
+        <h3>What the reviews found</h3>
+        <p>In 2020, in the online journal <i>Distill</i>, Fred Hohman, Matthew Conlen, Jeffrey Heer and Duen Horng (Polo) Chau reviewed the research on interactive articles. They found support for a few techniques, among them predict-then-reveal, splitting material into segments, embedded quizzes and personalisation. But they called the evidence limited: “only a fraction of readers interact with non-static content”, interaction can distract, and because it is costly to build, authors should use it only where it serves the message.<sup class="note-ref"><a href="#note-9-25" id="ref-9-25" aria-label="Note 25">25</a></sup> In the field’s own judgement, interactivity is promising and under-tested, which this book labels <a class="status status--contested" href="/glossary/#contested">contested</a>.</p>
+        <p>Animation fares worse. Barbara Tversky, Julie Bauer Morrison and Mireille Bétrancourt reviewed the studies in 2002 and found that when animated graphics seemed to beat static ones, the animations usually carried more information, or added interaction or prediction. Against static graphics that showed the same information, animation of complex systems showed no reliable benefit, often because it was too fast or too complicated to take in.<sup class="note-ref"><a href="#note-9-26" id="ref-9-26" aria-label="Note 26">26</a></sup> Watching something move isn’t seeing how it works.</p>
+
+        <h3>Predict, then see</h3>
+        <p>The interaction with the best evidence behind it is the cheapest one. In controlled online experiments with 378 participants, Yea-Seul Kim, Katharina Reinecke and Jessica Hullman asked people to draw their prediction of a dataset before seeing it, and then to explain the gap. They recalled and understood the data better than a control group, and the effect held for people with little prior knowledge.<sup class="note-ref"><a href="#note-9-27" id="ref-9-27" aria-label="Note 27">27</a></sup> It’s one study, run with paid online participants and not independently replicated, so it is <a class="status status--contested" href="/glossary/#contested">contested</a>, but it agrees with the wider research on prediction and self-explanation. The <i>New York Times</i> used the same move in its “You Draw It” pieces, asking readers to sketch the line they expected before revealing the real one. Every explorable in this chapter starts with a bet for this reason, and <a href="/chapters/10-did-it-land/#bets-before-reveals">Chapter 10 explains why a bet before the reveal also measures whether a point landed</a>.</p>
+
+        <h3>The 85% who didn’t click</h3>
+        <p>The most quoted number about interactive graphics is a misreading. It’s often said that 85% of <i>New York Times</i> readers ignore interactive graphics. The figure came from Gregor Aisch’s count of clicks on one prominent button in a couple of the paper’s graphics in 2015. The 85% “didn’t click the button”, he wrote later; they didn’t ignore the graphic, which worked without a click.<sup class="note-ref"><a href="#note-9-28" id="ref-9-28" aria-label="Note 28">28</a></sup> As stated, the claim is <a class="status status--refuted" href="/glossary/#refuted">refuted</a>, and <a href="/chapters/7-signposts/#myths-about-pictures">Chapter 7 tells how the number travelled</a>. The narrower finding, that most readers don’t press optional controls, stands. Aisch’s advice is the rule this chapter follows: never hide crucial content behind a click or a hover unless the reader’s action is the point, and use interaction for optional depth, for full access to the data and for letting readers test the model.</p>
+        <p>This chapter has now met two 85% figures, and they share a history. Each began as a careful finding about one case, a single simulated hospital and a single button, and each lost its conditions on the way out from the core until people applied it everywhere.</p>
+
+        <h3>Measured outcomes are rare</h3>
+        <p>Few interactive essays measure what readers took away. One that does is <i>Quantum Country</i>, Andy Matuschak and Michael Nielsen’s 2019 introduction to quantum computing, which stops every few hundred words for review questions, 112 in all, and then emails readers spaced reviews over the following weeks. After six rounds, most readers had shown about 6,000 days of retention across the questions, around 54 days each, for about 95 minutes of review, against four hours to read the essay. The authors call the results preliminary, concede the thing might be “just an essay with flashcards”, and once retracted a claim of their own after finding an error in their analysis.<sup class="note-ref"><a href="#note-9-29" id="ref-9-29" aria-label="Note 29">29</a></sup> The data are their own, with no control group for the main figure, so they are <a class="status status--contested" href="/glossary/#contested">contested</a>, and they measure memory, not understanding. Even so, they are rarer evidence than the genre usually offers.</p>
+        <p>There’s also evidence of harm. A 2020 meta-analysis of 58 studies with more than 7,500 learners found that adding interesting but irrelevant material, such as anecdotes, jokes and decorative pictures, lowered learning, by a reported effect of about g = −0.33, and that the harm was larger when the distraction sat next to a relevant diagram.<sup class="note-ref"><a href="#note-9-30" id="ref-9-30" aria-label="Note 30">30</a></sup> By that standard the queue animation in Figure 9.2, moving dots right under the chart that carries the point, is the most suspect thing in this chapter. It stays because it shows what the curve hides: the simulated average wanders, and near 100% busy wanders a long way before it settles. If it didn’t show that, it would go. The team behind the <i>New York Times</i>’s “Snow Fall” worked the same way in 2012: they treated the piece as an editing job, put video, maps and animation only where the text struggled, and toned down effects that distracted or tired readers.<sup class="note-ref"><a href="#note-9-31" id="ref-9-31" aria-label="Note 31">31</a></sup></p>
+
+        <h3>Rules this chapter follows</h3>
+        <ul>
+            <li>The point is in the static page. Every number an explorable shows is also in its static version, computed by the same code.</li>
+            <li>A bet comes before the reveal.</li>
+            <li>One knob, with the cases at the model’s edge in the caption.</li>
+            <li>Interaction is there to test the model.</li>
+            <li>Motion appears only where it shows something a still picture can’t.</li>
+        </ul>
+    </section>
+
+    <!-- ===== BUILDING WITH AI ===== -->
+    <section id="building-an-explorable-with-ai" aria-labelledby="building-an-explorable-with-ai-h">
+        <h2 id="building-an-explorable-with-ai-h">Building an explorable with AI</h2>
+        <p>An expert with an AI model can now build a working explorable in an evening, where the genre’s best examples once took weeks of skilled time. The method is to write the seven parts down before any code, make the AI compute and test every number instead of reciting it, build the static version before the live one, and test the result on someone who wasn’t there, person and agent. The nine steps below are the ones used at Arthur’s kitchen table, with prompts you can adapt. <a href="/recipes/#recipe-explorable">The book’s recipe for an explorable</a> keeps a one-page version.</p>
+
+        <h3>What it used to cost</h3>
+        <p>In July 2021 the editors of <i>Distill</i>, a journal of clear, often interactive explanations of machine-learning research, paused it. “The primary bottleneck,” they wrote, “is the amount of effort it takes to produce these articles.” Early articles sometimes took more than 50 hours of editors’ help each, and editors burned out. The journal format added friction without bringing the academic credit it was meant to win, so the editors now recommend self-publishing.<sup class="note-ref"><a href="#note-9-32" id="ref-9-32" aria-label="Note 32">32</a></sup> Four years earlier, in <i>Distill</i> itself, Chris Olah and Shan Carter had named the problem the journal existed to solve: research debt, “the accumulation of missing interpretive labor”. Explaining is paid for once; understanding is paid for by every reader.<sup class="note-ref"><a href="#note-9-33" id="ref-9-33" aria-label="Note 33">33</a></sup> Matuschak and Nielsen gave the economics: tools for thought are mostly public goods, so everyone under-invests in them.<sup class="note-ref"><a href="#note-9-29" id="ref-9-29b" aria-label="Note 29">29</a></sup></p>
+        <p>AI lowers the first cost <i>Distill</i> named, the effort. It does nothing for the second, the missing reward. <a href="/chapters/6-who-lives-where/#the-legwork-priced">Chapter 6 prices the legwork</a> in more detail.</p>
+
+        <h3>The nine steps</h3>
+        <p>Each step has a prompt, written for the sign-off desk; swap in your own subject. Three habits run through them all. Make the AI compute, and say what it computed: a number an AI recites from memory is a source of nothing, and Hora’s “twelve and a half” at the kitchen table was a correct sum for the wrong quantity. Keep the human on the judgements: the misconception, the takeaway and the decision to publish are yours. And remember the tool’s own curse of knowledge. An AI model that has read everything is, as the author’s builder notes put it, the worst possible judge of what a newcomer lacks, so it has to be told, in so many words, what the reader doesn’t know.<sup class="note-ref"><a href="#note-9-5" id="ref-9-5d" aria-label="Note 5">5</a></sup></p>
+
+        <h4>1. Find the misconception in a person</h4>
+        <p>Start from someone who holds the wrong belief, or from their words. Tonight it was Helen’s letter.</p>
+        <pre><code>Here is a letter asking that senior clinicians' time be "95% productively
+utilised": [paste the letter]. Our sign-off desk is one consultant, about
+an hour a sign-off.
+List the beliefs a reasonable reader might hold about how busyness affects
+waiting, and say why each is tempting. Don't correct them yet.</code></pre>
+
+        <h4>2. Write the minimal model as code, with tests</h4>
+        <pre><code>Write the smallest model that tests the belief "a bit more busy means only
+a bit more waiting" for one desk with random arrivals and jobs averaging
+1 hour. Give it as a pure JavaScript function. Write tests that (a) reproduce
+the textbook M/M/1 values at 50%, 80%, 90% and 95% busy, (b) compare it with
+a seeded simulation of 400,000 arrivals, and (c) say what it returns at 100%.
+Run the tests and show me the output. Then say in one sentence which wait the
+function returns: before work starts, or until the work is done.</code></pre>
+        <p>The last sentence of the prompt is there because of Hora’s slip. The research for this book ran the same check and recorded the result: the simulation gave 4.04, 9.18 and 20.38 hours against the formula’s 4, 9 and 19, close enough, with the gap widest near full, where a long-run average takes longest to settle.<sup class="note-ref"><a href="#note-9-12" id="ref-9-12e" aria-label="Note 12">12</a></sup></p>
+
+        <h4>3. Find the surprising prediction, and make it a bet</h4>
+        <pre><code>Using only the tested function, find the comparison where the belief and
+the model disagree most at values a manager would recognise. Write one bet
+in plain words with three options: the belief's answer, a cautious middle,
+and the model's answer. Each wrong option must be one a sensible person
+could choose. Show the calculation behind each option.</code></pre>
+
+        <h4>4. Choose one knob</h4>
+        <pre><code>List every input to the model and say whether changing it makes the
+prediction easier or harder to see. Recommend exactly one as a slider, with
+range and default. Put the rest in a list of assumptions for the caption.</code></pre>
+
+        <h4>5. Write the takeaway and the invariant</h4>
+        <pre><code>Write the takeaway as one sentence a twelve-year-old could repeat. Then
+write the invariant: something a reader should be able to predict
+afterwards WITHOUT the model, starting "Reader can ...". Then write three
+questions I can ask a reader afterwards to test the invariant, with the
+answers the model gives.</code></pre>
+        <p>The invariant is the step people most often skip and the one that matters most, because it turns “did people like it?” into “can people now predict it?”. At the kitchen table it came out as one sentence: from 90% to 95% busy, the wait roughly doubles again.</p>
+
+        <h4>6. Fill in the core file</h4>
+        <p>Write the seven answers into one short file before building anything. It’s the brief for the build and the record of what was decided, and anyone can argue with it line by line. Figure 9.5 is tonight’s.</p>
+
+        <figure class="fig" id="fig-9-5">
+            <pre><code>misconception: >-
+  Keeping people (or agents) nearly fully busy is efficient:
+  a bit more busy means only a bit more waiting.
+minimal_model: Wq = rho / (1 - rho) * ts   # one desk, random arrivals, ts = 1 hour
+surprising_prediction: >-
+  From 80% to 90% busy the wait more than doubles (4 h to 9 h),
+  and 95% roughly doubles it again (19 h).
+bet:
+  ask: >-
+    A team is 80% busy, and a new task waits about 4 hours before
+    anyone starts it. The team takes on more work and is now 90% busy.
+    How long does a task wait now?
+  options: [about 4½ hours, about 6 hours, about 9 hours]
+  answer_from: wait(0.9, 1)   # = 9, computed, never typed
+knob: how busy the desk is (utilisation), 50% to 99%
+takeaway: >-
+  Keeping everyone nearly 100% busy doesn't make work go faster.
+  It makes work wait.
+invariant: >-
+  Reader can predict that going from 90% to 95% busy roughly
+  doubles waiting again, without running the model.
+views: [wait-against-busy curve, misconception ghost, queue of drafts]
+pattern: [bet, three guided steps, sandbox]</code></pre>
+            <figcaption><span class="fig-num">Figure 9.5</span> Tonight’s explorable, written down before any code: every line here turns up in Figure 9.2. The bet sits above the figure, the knob is its slider, the misconception is its dashed ghost, and the takeaway is the first sentence of its caption. Adapted from the author’s <code>core.yaml</code> for the queueing explorable, with the map’s identifiers replaced by plain words.<sup class="note-ref"><a href="#note-9-5" id="ref-9-5e" aria-label="Note 5">5</a></sup></figcaption>
+        </figure>
+
+        <h4>7. Build the static version first</h4>
+        <pre><code>From the core file and the tested function, produce (a) an SVG chart of the
+wait against busyness from 0% to 98%, with the belief's straight line dashed
+and markers at 80%, 90% and 95%, and (b) an HTML table of the values at 50,
+80, 85, 90, 92, 95, 98 and 99%. Compute every number by running the function,
+and print the script you used. No colours in the SVG: paint it only with
+these CSS classes: [list them].</code></pre>
+        <p>The static version is the explorable for every reader who never moves a slider and every agent that doesn’t run JavaScript, so it comes first and the live version must match it.</p>
+
+        <h4>8. Build the live version</h4>
+        <pre><code>Build the live version as one JavaScript file with no libraries: labelled
+native sliders, results announced in a polite live region, seeded randomness
+with a "Run again" button, no animation until the reader presses Play, and a
+default state that matches the static version. Use the tested function for
+every number. List five states to screenshot at phone and desktop width.</code></pre>
+
+        <h4>9. Test it on someone who wasn’t there</h4>
+        <pre><code>You are a reader who does NOT know what utilisation means, what a queue
+model is, or that waiting grows faster than busyness. You DO believe that
+a bit more busy means only a bit more waiting. Read this page: [paste the static
+HTML, or give the link]. Place the bet. Then answer without using any
+formula: at 95% busy, about how long is the wait, and roughly what happens
+to the wait between 90% and 95%? Say where you got lost.</code></pre>
+        <p>Simulated readers still underestimate the gap between expert and newcomer, the builder’s notes warn, so their pass is a floor, not a verdict.<sup class="note-ref"><a href="#note-9-5" id="ref-9-5f" aria-label="Note 5">5</a></sup> Next, try it on a person who wasn’t at the table, and ask them the invariant’s question afterwards; <a href="#the-night-before">the closing scene</a> says how it went with Ruth’s team. The same question, put to an agent that has only the page, is the test <a href="#agents-can-explore-too">the next section</a> describes.</p>
+        <p>The steps line up with <a href="/chapters/7-signposts/#building-a-signpost-with-ai">Chapter 7’s for signposts</a> and <a href="/chapters/8-guided-sequences/#building-a-sequence-with-ai">Chapter 8’s for guided sequences</a>, with one difference that marks where a <a href="/glossary/#presentation">presentation</a> turns into an explorable (<a href="/chapters/6-who-lives-where/#when-a-deck-becomes-an-explorable">Chapter 6 looks for that point</a>). A sign or a sequence can be checked by reading it. An explorable has a model inside, and the model has to be checked by running it.</p>
+    </section>
+
+    <!-- ===== AGENTS ===== -->
+    <section id="agents-can-explore-too" aria-labelledby="agents-can-explore-too-h">
+        <h2 id="agents-can-explore-too-h">Agents can explore too</h2>
+        <p>An explorable is a structure that agents can use as well as people. An agent that puts the same inputs into the same model gets the same outputs, so an explorable’s invariant works as the same-reading test for machines: ask a person and an agent the same question afterwards, and if they give the same answer, the structure carried. On this page, every explorable’s key numbers sit in static HTML, where agents that don’t run JavaScript can read them, and the models themselves are code an agent driving a browser can call.</p>
+
+        <h3>“By all” now includes agents</h3>
+        <p>When Licklider and Taylor wrote of “a common medium that can be contributed to and experimented with by all”, “all” meant people at terminals.<sup class="note-ref"><a href="#note-9-1" id="ref-9-1b" aria-label="Note 1">1</a></sup> At Port Hallam it also means the agents that draft discharge summaries, Hora, and whatever agent a board member’s office uses to summarise the board pack. <a href="/chapters/1-the-amplifier/#new-collaborators">Chapter 1 calls agents new and voluminous collaborators</a>, and argues that shared ground with them can’t rest on general common knowledge, which they don’t share. It has to be structure, as <a href="/chapters/3-gravity/#structure-for-agents">Chapter 3’s case for structure that agents can read</a> sets out, and a model is about as pure a structure as there is.</p>
+
+        <h3>What an agent sees</h3>
+        <p>Most agents never see the live explorable. In traffic data from late 2024 analysed by Vercel and MERJ, none of the major AI crawlers, among them OpenAI’s GPTBot, Anthropic’s ClaudeBot and PerplexityBot, rendered JavaScript, though some fetched the script files; Google’s Gemini, through Googlebot, and AppleBot did render it.<sup class="note-ref"><a href="#note-9-34" id="ref-9-34" aria-label="Note 34">34</a></sup> Anthropic’s documentation for its own web-fetch tool says the same from the other side: the tool returns a page’s text without running its JavaScript, and cuts long pages off beyond a set limit.<sup class="note-ref"><a href="#note-9-35" id="ref-9-35" aria-label="Note 35">35</a></sup> For those readers the static version of each figure is the explorable, which is why every static table here was computed by the code the live figure runs. An agent that reads the table under Figure 9.2 gets 4, 9 and 19 hours, exactly what a person dragging the slider gets.</p>
+        <p>Agents that drive a real browser can push on the live version. Anthropic’s engineers found that having a coding agent drive a browser and test like a user caught bugs invisible in the code, though it couldn’t see native pop-up alerts.<sup class="note-ref"><a href="#note-9-36" id="ref-9-36" aria-label="Note 36">36</a></sup> On this page each explorable carries its model where such an agent can reach it. An agent that runs <code>BookKit.registry['ch9-busier-slower'].model.wait(0.95, 1)</code> gets 19, and the models attached to the Beer Game and the beds give the numbers in Figures 9.3 and 9.4. Figure 9.6 lines up the ways of reading.</p>
+
+        <figure class="fig" id="fig-9-6">
+            <div class="table-wrap">
+                <table>
+                <thead><tr><th>Reader</th><th>How it reads the model</th><th>Wait at 95% busy</th><th>From 90% to 95%</th></tr></thead>
+                <tbody>
+                <tr><td>Helen, with the board pack</td><td>Drags the slider in Figure 9.2</td><td>19 hours</td><td>Roughly doubles, 9 to 19</td></tr>
+                <tr><td>Arthur</td><td>Slide rule: 0.95 ÷ 0.05</td><td>19 hours</td><td>Roughly doubles</td></tr>
+                <tr><td>An agent fetching the page, no JavaScript</td><td>Reads the table in Figure 9.2’s static version</td><td>19 hours</td><td>Roughly doubles, 9 to 19</td></tr>
+                <tr><td>An agent driving a browser</td><td>Calls the model attached to Figure 9.2</td><td>19 hours</td><td>Roughly doubles</td></tr>
+                <tr><td>Any reader of a summary that says only “queues grow exponentially”</td><td>The phrase, with no model behind it</td><td>Can’t say</td><td>Can’t say</td></tr>
+                </tbody>
+                </table>
+            </div>
+            <figcaption><span class="fig-num">Figure 9.6</span> Readers who reach the same model get the same answer, however they reach it; a reader with only a phrase gets none. The last two columns are the invariant’s questions. The first four rows agree because they reach the same structure: the formula, a table computed from it, or the code. The last row is the <a href="/glossary/#penumbra">penumbra</a>’s many-readings problem: “exponentially” fits a whole family of curves. Values from Figure 9.2’s model.</figcaption>
+        </figure>
+
+        <h3>The same-reading test for machines</h3>
+        <p>An explorable’s invariant turns into a question with a checkable answer, which is what makes it useful with machines. “From 90% to 95%, roughly what happens to the wait?” can be put, word for word, to a person who used the explorable and to an agent that read the page. If both say “roughly doubles, to about 19 hours”, the structure carried. If the agent says something else, the page failed it somewhere: a number missing from the static version, or a caption that names the wrong wait. That’s the <a href="/glossary/#same-reading-test">same-reading test</a>, which <a href="/chapters/10-did-it-land/#testing-with-agents">Chapter 10 runs on agents</a> at length, with the ways long pages fail them; <a href="/recipes/#recipe-same-reading-test">the recipe for the same-reading test</a> gives the steps.</p>
+        <p>A model also makes an agent’s own claims cheap to check, and cost seems to decide whether people check at all. Across five studies with 731 participants, Helena Vasconcelos and colleagues found that people choose strategically whether to engage with an AI’s explanation, weighing the cost of checking against the benefit, and that explanations reduce over-reliance on the AI when they lower the cost of verifying it. Raymond Fok and Daniel Weld argue, in a working paper, that explanations are useful only to the extent that they let a person verify the prediction.<sup class="note-ref"><a href="#note-9-37" id="ref-9-37" aria-label="Note 37">37</a></sup> Both are recent and <a class="status status--contested" href="/glossary/#contested">contested</a>. Suppose a drafting agent reports that at this week’s rate of drafts the sign-off wait will be about nine hours. Anyone with the explorable can check that in the time it takes to drag a slider. In miniature, that’s <a href="/chapters/2-the-benefit-of-the-doubt/#checking-done-once-upstream">the book’s resolution of trust, checking done once, upstream</a>: the people who built and tested the model did the checking, so everyone downstream can extend good faith cheaply.</p>
+        <p>Structure helps agents more plainly too. Anthropic’s guide to building agents tells of a coding agent that kept mangling relative file paths; the fix was a tool that accepted only absolute paths, which the authors called poka-yoke, mistake-proofing.<sup class="note-ref"><a href="#note-9-38" id="ref-9-38" aria-label="Note 38">38</a></sup> A model that takes a busy level and returns a wait leaves no room to answer with the wrong curve. <a href="/chapters/4-appliances/#agents-use-appliances-too">Chapter 4 calls such things appliances for agents</a>.</p>
+
+        <div class="scene-beat">
+            <p>On Sunday night Hora runs the test it promised Arthur. It starts a second agent with nothing: no conversation, no kitchen table, only the chapter page as a crawler would fetch it, with no JavaScript. Then it asks four questions and puts the answers on your screen as they come.</p>
+            <p><i>At 95% busy, how long does a draft wait before sign-off starts?</i> “About 19 hours, from the table under Figure 9.2.” <i>From 90% to 95%, roughly what happens to the wait?</i> “It roughly doubles, from 9 hours to 19.” <i>Ward 7 averages 85% full. How often does an arriving patient find no bed?</i> “11.8%, about 1 in 8, from the table under Figure 9.4.” <i>If every link could see front-door demand, would the care homes’ swing disappear?</i> “No. In the default run their peak falls from 45 to 22, and there is still a dip.”</p>
+            <p>“Four for four,” Hora says. “The same readings we got at the kitchen table.”</p>
+            <p>You forward the transcript to Arthur, and he rings within the minute. “Then it’s a book,” he says. “Everyone has the same book.”</p>
+        </div>
+    </section>
+
+    <!-- ===== CLOSING SCENE ===== -->
+    <section class="scene" id="the-night-before" aria-labelledby="the-night-before-h">
+        <p class="scene-stamp">Hospital café · 11:10 p.m. · Week 9</p>
+        <h2 id="the-night-before-h">The night before</h2>
+        <p>The hospital café closed at eight. The chairs stand upside down on the tables with their legs in the air, except at the table by the window, where you’ve turned two of them the right way up. The drinks machine hums to itself. Somewhere down the main corridor a floor polisher goes back and forth, its note rising as it nears the café doors and falling away again.</p>
+        <p>The board pack went out at six: your two paragraphs at the front, the ones Priya asked you for, then her nine steps. At the last minute she added a tenth step, a single line at the foot of page nine with a link under it: <i>Now push on it yourself.</i> Behind the link are the three things from Arthur’s kitchen table, finished. The bet and the curve for the sign-off desk. The four links of the chain. The beds.</p>
+        <p>Priya asked one thing before she sent it. “What if they don’t press anything? Half of them read the pack on paper.” You showed her what Hora had built first, before any slider: every number the explorables give is printed in a table under its figure, and every bet’s answer is written out in full, with no script needed to show it. “Then the paper ones get the same answers,” she said, and pressed Send.</p>
+        <p>Your phone still has Ruth’s message from the morning, which you’ve read more times than it deserves. <i>Showed the day team your slider at handover. One of the staff nurses put it on 95 and said “that’s Thursday.” Nobody argued. First time anyone’s not argued with a flow person.</i></p>
+        <p>Hora’s report from Sunday night is open in another window, with two more runs logged under it. An agent that drove the live page through a browser and called the models directly matched to the last decimal. One that read only the captions got the sign-off desk right and the Beer Game half right, because the caption said what to drag and not what you’d see.</p>
+        <p>“I changed the caption,” Hora says. “It now gives the care homes’ peak in the default run. A fresh agent, reading only the captions, got it right.”</p>
+        <p>You should go home. Instead you open the explorable one more time and do what Helen will do tomorrow. You drag the busy slider to 92%: eleven and a half hours. To 95%: nineteen. The dot sits high above the dashed ghost, the gap between them painted red, and the caption underneath says in plain words what the dot is and what the model assumes. It gives the same number every time. It would give the same number to anyone.</p>
+        <p>Your phone rings. Arthur doesn’t text.</p>
+        <p>“Did it give the same answer?” he asks, without saying hello.</p>
+        <p>“To everyone who’s tried it. Ruth’s team. Priya. Dr Ellery. Four agents, once Hora had fixed a caption.”</p>
+        <p>“Then tomorrow it’s their turn.” There’s a pause, and the clink of a cup going back on a saucer at his end. “The night before we cut over a new exchange, nobody slept. Not because we doubted Erlang. We knew the tables were right. We lay awake because in the morning we’d find out whether the town made its calls the way the tables said it would.”</p>
+        <p>“And did it?”</p>
+        <p>“Mostly. Never exactly. Market days ran heavier than the tables, and Christmas Eve was a law unto itself. But we knew which way we’d be wrong, and so did everyone else.” He seems to find this satisfying. “Get some sleep.”</p>
+        <p>When he’s rung off, Hora says, “Would you like to write down what you think will happen tomorrow? Before, so you can’t adjust it afterwards.”</p>
+        <p>It’s the bet again, turned round. All week you’ve asked other people to commit before they see. Now it’s your turn, and you find it harder than you expected. You think about the board: people who weren’t at the kitchen table and didn’t play with the sugar cubes, who will meet the curve for the first time tomorrow with the ministry’s letter on the table beside it.</p>
+        <p>You aren’t worried that they’ll misread the curve. Ruth’s team didn’t, and neither did an agent with nothing but the page. What you can’t predict is what happens when a curve everyone reads the same way sits next to a letter that nobody in the room wrote and nobody in the room can change.</p>
+        <p>You type: <i>They’ll read the same curve. They won’t agree on what to do about it.</i></p>
+        <p>“Logged,” Hora says. “Time-stamped, 11:42.”</p>
+        <p>“What’s yours?”</p>
+        <p>“I have a probability, not a feeling. I’ll tell you afterwards.”</p>
+
+        <aside class="bet" id="bet-9-4" aria-labelledby="bet-9-4-q">
+            <p class="bet-label">Bet 9.4</p>
+            <p class="bet-question" id="bet-9-4-q">Tomorrow Port Hallam’s board pushes on the model for the first time. What happens?</p>
+            <p class="bet-context">There’s no answer on this page yet. Commit anyway, as you did, before you know.</p>
+            <ul class="bet-options">
+                <li><button type="button" class="bet-option">They read the model differently, and argue about the numbers</button></li>
+                <li><button type="button" class="bet-option">They read the same numbers, and still disagree about what to do</button></li>
+                <li><button type="button" class="bet-option">They read the same numbers, and agree what to do</button></li>
+            </ul>
+            <p class="bet-status" aria-live="polite"></p>
+            <details class="bet-reveal">
+                <summary>What happens next</summary>
+                <p>This page doesn’t know yet. The board meeting is in Chapter 10, which opens with the board placing bets of its own before anyone touches the model. Your pick is saved in this browser, and <a href="/chapters/10-did-it-land/#your-bets">Chapter 10’s list of your bets</a> shows it alongside the others you’ve placed in the book. One thing to hold while you wait: the second option isn’t a failure. A model that gives everyone the same numbers has done its job even if people still disagree afterwards, because the disagreement has moved off the arithmetic and on to what the hospital values and what it is free to change. <a href="/chapters/6-who-lives-where/#value-stays-subjective">Chapter 6 argues that value stays subjective</a>, and no model settles that.</p>
+            </details>
+        </aside>
+
+        <p>You close the laptop. The floor polisher has gone quiet. On the way out you check the copy of Ward 7’s board that Hora keeps on your phone: nine drafts waiting for sign-off, the oldest since ten past nine this morning. Mrs Halloran isn’t among them. She is upstairs in Bed 12, asleep, waiting for her carers to give a start date, and then for a signature.</p>
+        <p>The model will give everyone in that boardroom the same numbers. That much you’ve tested. What nobody can test until tomorrow is the thing Arthur lay awake over the night before every cut-over: will the people who weren’t at the table see in those numbers what you see?</p>
+    </section>
+
+    <section class="notes" id="notes" aria-labelledby="notes-h">
+        <h2 id="notes-h">Notes</h2>
+        <ol>
+            <li id="note-9-1">J. C. R. Licklider and Robert W. Taylor, <cite data-bib="licklider-1968">“The Computer as a Communication Device”</cite>, <i>Science and Technology</i>, April 1968. Reprint: <a href="https://collablab.northwestern.edu/CollabolabDistro/nucmc/LickliderAndTaylor-ComputerAsCommunicationDevice-1968.pdf">collablab.northwestern.edu</a>. Its predictions are a mix of hits and misses. <a class="note-back" href="#ref-9-1" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-2">Bret Victor, <cite data-bib="victor-2011a">“Explorable Explanations”</cite>, worrydream.com, 10 March 2011, with a postscript added in February 2024. <a href="http://worrydream.com/ExplorableExplanations/">worrydream.com/ExplorableExplanations</a>. Dynamicland’s description, “a humane dynamic medium”, is from the index of Victor’s work at <a href="http://worrydream.com/">worrydream.com</a>. <a class="note-back" href="#ref-9-2" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-3">Douglas C. Engelbart, <cite data-bib="engelbart-1962">Augmenting Human Intellect: A Conceptual Framework</cite>, SRI Summary Report AFOSR-3223, Stanford Research Institute, October 1962, section on team cooperation. <a href="https://www.dougengelbart.org/content/view/138">dougengelbart.org/content/view/138</a>. <a class="note-back" href="#ref-9-3" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-4">Seymour Papert, <cite data-bib="papert-1980">Mindstorms: Children, Computers, and Powerful Ideas</cite>, Basic Books, 1980, foreword (“The Gears of My Childhood”) and introduction. Copy: <a href="http://worrydream.com/refs/Papert%20-%20Mindstorms%201st%20ed.pdf">worrydream.com</a>. Contested in its larger hopes: 1980s studies of Logo in schools gave mixed results on transfer. <a class="note-back" href="#ref-9-4" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-5">The author’s working files for this book’s explorables, unpublished: <cite data-bib="monkeygotthumbs-2026">“Explorable Builder: the front end”</cite>, design draft, 26 September 2026; “Explorable Explanations: Components, Mechanisms &amp; How They Work”, research note, 26 September 2026; and the queueing explorable’s <code>core.yaml</code> and <code>map.json</code>, 27 September 2026, the source of every quotation from “the builder’s file”. <a class="note-back" href="#ref-9-5" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-6">Bret Victor, <cite data-bib="victor-2006">“Magic Ink: Information Software and the Graphical Interface”</cite>, draft dated 15 March 2006 (his site lists 2005). <a href="http://worrydream.com/MagicInk/">worrydream.com/MagicInk</a>. <a class="note-back" href="#ref-9-6" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-7">Vi Hart and Nicky Case, <cite data-bib="hart-2014">“Parable of the Polygons”</cite>, December 2014, public domain. <a href="https://ncase.me/polygons/">ncase.me/polygons</a>. The model is Thomas C. Schelling’s, <cite data-bib="schelling-1971">“Dynamic Models of Segregation”</cite>, <i>Journal of Mathematical Sociology</i> 1, 1971, pp. 143–186, not read for this book. The model’s result is established; what it says about real cities is contested. <a class="note-back" href="#ref-9-7" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-8">Nicky Case, <cite data-bib="case-2017a">“The Evolution of Trust”</cite>, July 2017, public domain. <a href="https://ncase.me/trust/">ncase.me/trust</a>; notes at <a href="https://ncase.me/trust/notes/">ncase.me/trust/notes</a>. Based on Robert Axelrod, <i>The Evolution of Cooperation</i>, 1984. The 5% figure is a simulation setting; the reason for the “Copycat” renaming is reported, not checked. <a class="note-back" href="#ref-9-8" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-9">Bartosz Ciechanowski, <cite data-bib="ciechanowski-2026">archives</cite>, ciechanow.ski, read October 2026. <a href="https://ciechanow.ski/archives/">ciechanow.ski/archives</a>. <a class="note-back" href="#ref-9-9" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-10">Nicky Case, <cite data-bib="case-2017b">“How I Make Explorable Explanations”</cite>, blog.ncase.me, 20 September 2017. <a href="https://blog.ncase.me/how-i-make-an-explorable-explanation/">blog.ncase.me</a>. A practitioner’s method, not tested empirically. <a class="note-back" href="#ref-9-10" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-11">Bret Victor, <cite data-bib="victor-2011b">“Up and Down the Ladder of Abstraction: A Systematic Approach to Interactive Visualization”</cite>, October 2011. <a href="http://worrydream.com/LadderOfAbstraction/">worrydream.com/LadderOfAbstraction</a>. Not the book’s coordination ladder. <a class="note-back" href="#ref-9-11" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-12">Leonard Kleinrock, <cite data-bib="kleinrock-1975">Queueing Systems, Volume 1: Theory</cite>, Wiley, 1975, the standard textbook statement of the M/M/1 queue (not re-read); “M/M/1 queue”, Wikipedia, <a href="https://en.wikipedia.org/wiki/M/M/1_queue">en.wikipedia.org/wiki/M/M/1_queue</a>. The research for this book checked 4, 9 and 19 by calculation and by a 400,000-arrival simulation (Lindley’s recursion), which gave 4.04, 9.18 and 20.38, and flagged the confusion between “wait” and “time until done”. Every figure in this chapter is computed by the function <code>waitMM1</code> in <a href="/assets/js/book/ch9.js">this chapter’s script</a>. <a class="note-back" href="#ref-9-12" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-13">Donald G. Reinertsen, <cite data-bib="reinertsen-2009">The Principles of Product Development Flow</cite>, Celeritas, 2009, principle Q3, p. 59, as listed on the book’s companion site, <a href="http://lpd2.com/sample-page/the-principles-of-flow/">lpd2.com</a>. The principle’s wording was checked; the book was not read. <a class="note-back" href="#ref-9-13" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-14">John D. C. Little, <cite data-bib="little-2011">“Little’s Law as Viewed on Its 50th Anniversary”</cite>, <i>Operations Research</i> 59(3), 2011, pp. 536–549. <a href="https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf">people.cs.umass.edu</a>. The original proof, “A Proof for the Queuing Formula: L = λW”, <i>Operations Research</i> 9(3), 1961, pp. 383–387, is known here through the retrospective. <a class="note-back" href="#ref-9-14" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-15">A. K. Erlang, <cite data-bib="erlang-1917">“Solution of some problems in the theory of probabilities of significance in automatic telephone exchanges”</cite>, <i>Elektroteknikeren</i> 13, 1917, which gave the loss formula (Erlang B) and the waiting formula (Erlang C). Reported via biographies (MacTutor, <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Erlang/">mathshistory.st-andrews.ac.uk</a>); not read. The pooled waits at 95% busy, about 9.3, 1.6 and 0.25 job-lengths for two, ten and fifty servers, are the research’s own Erlang C calculation for this book. <a class="note-back" href="#ref-9-15" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-16">J. F. C. Kingman, <cite data-bib="kingman-1961">“The single server queue in heavy traffic”</cite>, <i>Proceedings of the Cambridge Philosophical Society</i> 57(4), 1961, pp. 902–904, doi:10.1017/S0305004100036094; paywalled and not read. The coefficient-of-variation form is Hopp and Spearman’s restatement in <i>Factory Physics</i>, reported via Wikipedia. <a class="note-back" href="#ref-9-16" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-17">Don Reinertsen, <cite data-bib="reinertsen-2011">“Understanding the Magic of Lean Product Development”</cite>, slides, QCon San Francisco, 2011. <a href="https://qconsf.com/sf2011/dl/qcon-sanfran-2011/slides/DonReinertsen_UnderstandingTheMagicOfLeanProductDevelopment.pdf">qconsf.com</a>. <a class="note-back" href="#ref-9-17" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-18">John D. Sterman, <cite data-bib="sterman-1989">“Modeling Managerial Behavior: Misperceptions of Feedback in a Dynamic Decision Making Experiment”</cite>, <i>Management Science</i> 35(3), 1989, pp. 321–339, doi:10.1287/mnsc.35.3.321; abstract at <a href="https://ideas.repec.org/a/inm/ormnsc/v35y1989i3p321-339.html">ideas.repec.org</a>. Rules and origin from “Beer distribution game”, Wikipedia, <a href="https://en.wikipedia.org/wiki/Beer_distribution_game">en.wikipedia.org</a>. Reported: abstract and encyclopaedia read, paper not read. <a class="note-back" href="#ref-9-18" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-19">Hau L. Lee, V. Padmanabhan and Seungjin Whang, <cite data-bib="lee-1997">“The Bullwhip Effect in Supply Chains”</cite>, <i>MIT Sloan Management Review</i> 38(3), Spring 1997. <a href="https://sloanreview.mit.edu/article/the-bullwhip-effect-in-supply-chains/">sloanreview.mit.edu</a>. The opening was read; the causes and remedies are paywalled. The companion paper in <i>Management Science</i> 43(4), 1997, was not read. <a class="note-back" href="#ref-9-19" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-20">Yuki Sugiyama, Minoru Fukui, Macoto Kikuchi, Katsuya Hasebe, Akihiro Nakayama, Katsuhiro Nishinari, Shin-ichi Tadaki and Satoshi Yukawa, <cite data-bib="sugiyama-2008">“Traffic jams without bottlenecks: experimental evidence for the physical mechanism of the formation of a jam”</cite>, <i>New Journal of Physics</i> 10, 033001, 2008. <a href="https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001">iopscience.iop.org</a>. <a class="note-back" href="#ref-9-20" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-21">Croson and colleagues, <cite data-bib="croson-2005">a study of whether shared information fixes the Beer Game</cite>, 2005, as reported in “Beer distribution game”, Wikipedia, <a href="https://en.wikipedia.org/wiki/Beer_distribution_game">en.wikipedia.org</a>. Reported only; not read, and never used on its own. <a class="note-back" href="#ref-9-21" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-22">Adrian Bagust, Michael Place and John W. Posnett, <cite data-bib="bagust-1999">“Dynamics of bed use in accommodating emergency admissions: stochastic simulation model”</cite>, <i>BMJ</i> 319, 17 July 1999, pp. 155–158. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC28163">pmc.ncbi.nlm.nih.gov/articles/PMC28163</a>. Established as a finding about the modelled hospital. <a class="note-back" href="#ref-9-22" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-23">Christopher A. Bain, Peter G. Taylor, Geoff McDonnell and Andrew Georgiou, <cite data-bib="bain-2010">“Myths of ideal hospital occupancy”</cite>, <i>Medical Journal of Australia</i> 192(1), 2010, pp. 42–43. <a href="https://www.mja.com.au/journal/2010/192/1/myths-ideal-hospital-occupancy">mja.com.au</a>; replies by Mountain, by Fatovich and by McCarthy, with Bain’s response, <i>MJA</i> 193(5), 2010. The 2004 position paper of the Australasian College for Emergency Medicine is known here through Bain and colleagues. Contested: the debate continues, though both sides agree that occupancy must leave slack. <a class="note-back" href="#ref-9-23" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-24">Own calculation with Erlang’s loss formula, by the functions <code>safeOccupancy</code> and <code>shareAtOccupancy</code> in <a href="/assets/js/book/ch9.js">this chapter’s script</a>. The research for this book made the same calculation independently in Python at the 1-in-100 standard; the results match to the first decimal place. The model ignores weekday and seasonal swings, which make real hospitals worse. <a class="note-back" href="#ref-9-24" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-25">Fred Hohman, Matthew Conlen, Jeffrey Heer and Duen Horng (Polo) Chau, <cite data-bib="hohman-2020">“Communicating with Interactive Articles”</cite>, <i>Distill</i>, 11 September 2020. <a href="https://distill.pub/2020/communicating-with-interactive-articles/">distill.pub</a>. Contested: the field’s own summary is that interactivity is promising and under-tested. <a class="note-back" href="#ref-9-25" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-26">Barbara Tversky, Julie Bauer Morrison and Mireille Bétrancourt, <cite data-bib="tversky-2002">“Animation: can it facilitate?”</cite>, <i>International Journal of Human-Computer Studies</i> 57, 2002, pp. 247–262. <a href="https://hci.stanford.edu/courses/cs448b/papers/Tversky_AnimationFacilitate_IJHCS02.pdf">hci.stanford.edu</a>. Widely cited; later meta-analyses are more mixed, and the caveat that interactivity may help is the authors’ own. <a class="note-back" href="#ref-9-26" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-27">Yea-Seul Kim, Katharina Reinecke and Jessica Hullman, <cite data-bib="kim-2017">“Explaining the Gap: Visualizing One’s Predictions Improves Recall and Comprehension of Data”</cite>, CHI 2017, Denver. <a href="https://users.eecs.northwestern.edu/~jhullman/explaining_the_gap.pdf">users.eecs.northwestern.edu</a>. Contested: a single study with Mechanical Turk participants, not independently replicated. <a class="note-back" href="#ref-9-27" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-28">Gregor Aisch, <cite data-bib="aisch-2017">“In Defense of Interactive Graphics”</cite>, vis4.net, 31 March 2017. <a href="https://www.vis4.net/blog/in-defense-of-interactive-graphics/">vis4.net</a>. <a class="note-back" href="#ref-9-28" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-29">Andy Matuschak and Michael Nielsen, <cite data-bib="matuschak-2019">“How can we develop transformative tools for thought?”</cite>, October 2019. <a href="https://numinous.productions/ttft/">numinous.productions/ttft</a>; the essay itself is at <a href="https://quantum.country/">quantum.country</a>. Contested: the retention data are the authors’ own, from their own product, with no control group for the main figure. <a class="note-back" href="#ref-9-29" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-30">Narmada Sundararajan and Olusola Adesope, <cite data-bib="sundararajan-2020">“Keep it Coherent: A Meta-Analysis of the Seductive Details Effect”</cite>, <i>Educational Psychology Review</i> 32(3), 2020, pp. 707–734, doi:10.1007/s10648-020-09522-4. Reported: the effect size is from summaries and a press release; the paper was not read. <a class="note-back" href="#ref-9-30" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-31">Source (OpenNews), <cite data-bib="opennews-2013">“How We Made Snow Fall”</cite>, 1 January 2013, a Q&amp;A with the team. <a href="https://source.opennews.org/articles/how-we-made-snow-fall/">source.opennews.org</a>. <a class="note-back" href="#ref-9-31" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-32">Distill Editorial Team (drafted by Chris Olah, Nick Cammarata, Sam Greydanus and Janelle Tam), <cite data-bib="distill-2021">“Distill Hiatus”</cite>, <i>Distill</i>, 2 July 2021. <a href="https://distill.pub/2021/distill-hiatus/">distill.pub/2021/distill-hiatus</a>. <a class="note-back" href="#ref-9-32" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-33">Chris Olah and Shan Carter, <cite data-bib="olah-2017">“Research Debt”</cite>, <i>Distill</i>, 22 March 2017. <a href="https://distill.pub/2017/research-debt/">distill.pub/2017/research-debt</a>. An argument, widely cited, not an empirical study. <a class="note-back" href="#ref-9-33" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-34">Giacomo Zecchini, Alice Alexandra Moore, Malte Ubl and Ryan Siddle, <cite data-bib="zecchini-2024">“The rise of the AI crawler”</cite>, Vercel blog, 17 December 2024. <a href="https://vercel.com/blog/the-rise-of-the-ai-crawler">vercel.com</a>. Established for late 2024; crawlers’ behaviour may have changed since. <a class="note-back" href="#ref-9-34" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-35">Anthropic, <cite data-bib="anthropic-2026">“Web fetch tool”</cite>, Claude Platform documentation, read 16 October 2026. <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool">platform.claude.com</a>. One vendor’s documented behaviour. <a class="note-back" href="#ref-9-35" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-36">Justin Young, <cite data-bib="young-2025">“Effective harnesses for long-running agents”</cite>, Anthropic Engineering, 26 November 2025. <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">anthropic.com</a>. A practitioner’s report; it gives no quantitative results. <a class="note-back" href="#ref-9-36" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-37">Helena Vasconcelos, Matthew Jörke, Madeleine Grunde-McLaughlin, Tobias Gerstenberg, Michael Bernstein and Ranjay Krishna, <cite data-bib="vasconcelos-2023">“Explanations Can Reduce Overreliance on AI Systems During Decision-Making”</cite>, <i>Proceedings of the ACM on Human-Computer Interaction</i> (CSCW) 7, 2023, <a href="https://arxiv.org/abs/2212.06823">arxiv.org/abs/2212.06823</a>; Raymond Fok and Daniel S. Weld, <cite data-bib="fok-2023">“In Search of Verifiability: Explanations Rarely Enable Complementary Performance in AI-Advised Decision Making”</cite>, arXiv working paper, 2023, <a href="https://arxiv.org/abs/2305.07722">arxiv.org/abs/2305.07722</a>. Contested: recent, and the second is a working paper; abstracts read. <a class="note-back" href="#ref-9-37" aria-label="Back to the text">↩</a></li>
+            <li id="note-9-38">Erik Schluntz and Barry Zhang, <cite data-bib="schluntz-2024">“Building effective agents”</cite>, Anthropic, 19 December 2024. <a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com</a>. Practitioner guidance, not a controlled study. <a class="note-back" href="#ref-9-38" aria-label="Back to the text">↩</a></li>
+        </ol>
+    </section>
+
+</article>
+</main>
+
+<nav class="book-nav" aria-label="Chapters">
+    <ul>
+        <li><a class="prev" href="/chapters/8-guided-sequences/"><span class="dir">Previous</span><span class="name">Chapter 8: Guided sequences</span></a></li>
+        <li><a class="next" href="/chapters/10-did-it-land/"><span class="dir">Next</span><span class="name">Chapter 10: Did it land?</span></a></li>
+    </ul>
+</nav>
+
+<footer class="book-foot">
+    <ul>
+        <li><a href="/contents/">Contents</a></li>
+        <li><a href="/glossary/">Glossary</a></li>
+        <li><a href="/recipes/">Recipes</a></li>
+        <li><a href="/bibliography/">Bibliography</a></li>
+        <li><a href="/colophon/">Colophon</a></li>
+        <li><a href="/chapters/9-explorables/index.md">This chapter as Markdown</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+    </ul>
+</footer>
+</body>
+</html>

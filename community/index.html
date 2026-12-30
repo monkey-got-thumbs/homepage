@@ -91,12 +91,6 @@
         .ways.path > * { min-width: 0; }
         .ways .step p { flex: 1; }
 
-        /* ===== Delight: a recall card, framed softly ===== */
-        .delight { max-width: 44rem; margin-inline: auto; }
-        .delight h2 { margin-top: 0; text-align: center; }
-        .delight > .gradient-card__inner > p { color: var(--color-fg-secondary); line-height: 1.8; }
-        .delight mgt-recall { display: block; margin-top: var(--space-lg); }
-
         /* ===== Gentle scroll reveal — transform only, never hides content ===== */
         @media (prefers-reduced-motion: no-preference) {
             @supports (animation-timeline: view()) {
@@ -191,7 +185,7 @@
                         <span class="step__num" aria-hidden="true">3</span>
                         <h3>Pass it on</h3>
                         <p data-a11y="step3-p">Know someone who calls it "chatty" and feels a bit lost? Send them our way. Every kind nudge brings one more person in from the cold.</p>
-                        <a class="card-link" href="/basics/">Show them where to start →</a>
+                        <a class="card-link" href="/begin/">Show them where to start →</a>
                     </li>
                 </ol>
             </section>
@@ -223,30 +217,13 @@
                 </div>
             </section>
 
-            <!-- DELIGHT: a recall card to feel the way we learn together -->
-            <section class="reveal" style="margin-top: var(--space-2xl);" aria-labelledby="delight-title">
-                <div class="delight gradient-card">
-                    <div class="gradient-card__inner">
-                        <span class="eyebrow" style="display:block; text-align:center;">a little taste</span>
-                        <h2 id="delight-title" data-a11y="delight-h2">This is how we learn together</h2>
-                        <p data-a11y="delight-p">Small, friendly prompts that pop back just before you'd forget — the same way a good friend reminds you of something handy. Have a go (it saves only in your browser, nowhere else):</p>
-                        <mgt-recall id="community-belong">
-                            <details>
-                                <summary>What does "community" actually mean here?</summary>
-                                <p data-a11y="recall-answer">It's simpler than it sounds: friendly notes in your inbox, the chance to share your own story, and a warm welcome to people figuring AI out together. No experts required — just kind, curious folks like you.</p>
-                            </details>
-                        </mgt-recall>
-                    </div>
-                </div>
-            </section>
-
             <!-- GENTLE NEXT STEP -->
             <section class="reveal section-head" style="margin-top: var(--space-2xl);" aria-labelledby="next-title">
                 <span class="eyebrow">brand new?</span>
                 <h2 id="next-title" data-a11y="next-h2">Not sure where to begin?</h2>
                 <p class="muted" data-a11y="next-p">No rush, no wrong moves. Start with a gentle five-minute intro whenever you're ready.</p>
                 <div class="cta" style="justify-content: center; margin-top: var(--space-md);">
-                    <a href="/basics/" class="btn">Start here — it's friendlier than you think</a>
+                    <a href="/begin/" class="btn">Start here — it's friendlier than you think</a>
                 </div>
             </section>
         </div>
@@ -259,6 +236,5 @@
     <script type="module" src="/components/core/mgt-header.js"></script>
     <script type="module" src="/components/core/mgt-footer.js"></script>
     <script type="module" src="/components/core/mgt-newsletter.js"></script>
-    <script type="module" src="/components/core/mgt-recall.js"></script>
 </body>
 </html>
