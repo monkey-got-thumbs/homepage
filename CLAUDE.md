@@ -4,9 +4,82 @@ Guidance for Claude Code (and humans) working in this repo. This is the deployed
 **monkey-got-thumbs/homepage** repository — the public Monkey Got Thumbs site.
 
 > Earlier versions of this file described a "single `index.html`, no build system."
-> That is wrong. This is a **multi-page static site** (~85 HTML pages) with a real
+> That is wrong. This is a **multi-page static site** (~30 HTML pages) with a real
 > JS + web-components layer, a reading-level accessibility engine, Node build scripts,
 > and an automated S3/CloudFront deploy. Read the relevant section before editing.
+
+## The book (2026-10): read before editing any book page
+
+Since October 2026 the site is a web book and interactive novel, *Monkey Got Thumbs*: the cover
+(`index.html`), `contents/`, `preface/`, eleven chapters in `chapters/<n>-<slug>/`, then `glossary/`,
+`recipes/`, `bibliography/` and `colophon/`. The thesis, story bible, research dossiers and build tools live
+outside this repo in `../book-build/` (start with `BOOK-BIBLE.md`), with the research in `../RESEARCH-LOG.md`.
+
+- **CSS and JS:** book pages load only `tokens.css` and `book.css`, not base/layout/accessibility/journey. They load
+  `assets/js/book/theme-init.js` synchronously in `<head>`, then `kit.js`, the chapter's `chN.js` and `book.js`
+  with `defer`. Pages are dark by default; the toggle sets `[data-theme="light"]`. The cover still uses base/layout.
+- **Not used on book pages:** reading levels, `data-a11y` and `<mgt-header>`/`<mgt-footer>`. Book pages carry their own
+  static top bar, nav and footer, so crawlers and agents see them.
+- **Ids:** section ids are fixed in `../book-build/book-map.json`, and other pages link to them. Never rename one.
+- **Static first:** all prose, bet reveals and figure captions are static HTML; JavaScript only adds interaction.
+  - Each explorable keeps a static version in `.explorable-static`.
+  - Its live version is built into `.explorable-live[hidden]` by `chN.js` through `BookKit.register`.
+  - Paint SVG with book.css classes (`f-*`, `s-*`, `t-*`), never literal colours.
+- **After editing a page:**
+  - Run `python3 ../book-build/check_chapter.py <page>` and keep it at zero errors.
+  - Regenerate the Markdown versions with `python3 ../book-build/make_markdown.py`.
+  - Regenerate `llms.txt` and `sitemap.xml` with `python3 ../book-build/make_site_files.py`.
+  - For screenshots, use `node ../book-build/shoot.mjs <path> <selector> <out.png> [width]`.
+- **Deploy:** each page's Markdown version (`index.md`) ships through its own step in `deploy.yml`, because the
+  main sync still excludes `*.md`.
+
+## What this site is about — read before writing any content
+
+**Monkey Got Thumbs is the common-knowledge piece of augmented intelligence.** The purpose is
+**collaboration**: people and machines thinking together (person↔person, person↔AI, agent↔agent).
+Collaboration runs on *common ground* (what the parties share and know they share), and the thing
+that wrecks it is the **curse of knowledge**: once you know something you can't easily imagine not
+knowing it. Humans suffer it when they brief an AI as if it had been in the room; AI suffers it when
+it explains from everything it has read to someone who hasn't. (Newton's tapping study: tappers
+expected listeners to name the song 50% of the time; they managed 2.5%.)
+
+This site's job is to help anyone **build common ground on purpose**: use AI to give what a group
+ought to know a **structure that makes the intended meaning stand out** (structural salience), so it
+lands for whoever wasn't there, human or machine. Structure beats the curse because it doesn't depend
+on the reader sharing your history. Other sites in the family cover other parts of augmenting
+intelligence; this one stays on the shared layer. Surface tagline: *Hum the tune, not just the taps.*
+Hand people the method; don't do their thinking for them.
+
+The full reasoning is in **`../CONTENT-FOUNDATION.md`** (outside this repo; build context, never
+published). Especially §1.0 (purpose: collaboration and the curse of knowledge), §1 (thesis), §3.6 (the coordination ladder / structural salience) and §3.7
+(names as pointers and composable objects). When building an explorable, use
+**`../EXPLORABLES-RESEARCH.md`** (components, mechanisms and patterns of the genre). The short version every content change must respect:
+
+- **The coordination ladder** (`/assets/img/coordination-ladder.webp`, shown on the homepage). Five
+  different engines for people doing the same thing: 1 shared belief · 2 common knowledge ·
+  3 structural salience · 4 precedent · 5 imposition. The site's core move is **turning rung 2 into
+  rung 3**: take something a group is meant to share and give it a shape where the right reading is
+  the obvious one (unique, extreme, symmetric), so it works even for people who weren't there.
+- **Pick the medium from the idea's shape**, not habit: position → infographics (ladders, 2×2s,
+  maps); sequence → slides, walkthroughs, flowcharts; manipulation → explorables; play → games;
+  contrast → before/after, worked examples; names → glossaries, named patterns; slots → templates,
+  canvases, checklists; compression → cheat sheets, posters.
+- **Names are pointers; descriptions are composable objects** (Mill, Frege/Russell, Kripke, as
+  taught in Jeffrey Kaplan's YouTube lectures on proper names and connotation). A name only works if
+  the reader already holds what it points at. So **build the thing before you name it**, introduce
+  each name once in a place later pages can link back to, avoid jargon (dangling pointers), and choose
+  names whose connotations help rather than smuggle in meaning.
+- **Make it public and check it landed.** Common knowledge needs everyone to know everyone saw it:
+  prefer stable, linkable, shareable artefacts. Every unit asks the reader to *do* something, e.g.
+  place a new case on the shape.
+- **Label the rung honestly.** Don't dress precedent ("it's just what's done") or authority up as
+  "what everyone knows".
+- **Ship the recipe** where possible: the prompt or steps that produced a shape, so readers can make
+  their own.
+- **Surface register:** plain language, 5 reading levels, "guide, don't preach". Never put
+  *salience*, *rigid designator*, *denotation* or *pointer* in copy at levels 1–3; the reader gets
+  the mechanism made plain ("make the answer obvious from the shape"; "a name is a shortcut to
+  something we both already know").
 
 ## Run it locally
 
@@ -32,38 +105,31 @@ drops `<mgt-header>` / `<mgt-footer>` into the body.
 
 | Path | What it is |
 |------|------------|
-| `index.html` | Homepage (hero · 3-step journey · recall taste · show-the-data · newsletter) |
-| `learn/` | The curriculum — largest section. `foundations/`, `frameworks/`, `human-factors/`, `use-cases/`, `learning-paths/`, `start/`, `review/`, `influences.html` |
-| `notes/` | **Generated** evergreen-note pages (built from `content/notes/*.md`) |
-| `infographics/` | "Infographics you can poke" — at-a-glance visual + a live explorable bit (`good-at.html` + `assets/js/ig-fit.js`) |
-| `explorables/` | 18 Bret-Victor-style interactive explanations (each `*.html` + same-named `*.js`) |
-| `build/` | "Agents in plain English" + `build/advisor/` agent builder |
-| `products/`, `community/`, `contact/`, `resources/`, `accessibility/`, `privacy/`, `terms/` | Standard content pages |
-| `lp/` | 3 standalone marketing landing pages (no shared chrome) |
-| `tools/`, `metron/` | Redirect stubs → `/products/` (not real content) |
-| `writers-digest/` | Standalone in-browser app (`app/*.js`); built & deployed separately |
-| `assets/css/` | 6 stylesheets (see **Design system**) |
+| `index.html` | Homepage (hero · "What this is about": noon try-it, the coordination-ladder infographic, 3 steps) |
+| `begin/` | "Begin your journey" — the homepage's one way in |
+| `discover/` → `infographics/` | "Infographics you can poke" — at-a-glance visual + a live explorable bit (`good-at.html` + `assets/js/ig-fit.js`) |
+| `explore/` → `explorables/` | Bret-Victor-style interactive explanations and dashboards (each `*.html` + same-named `*.js`) |
+| `learn/influences.html` | Influences & credits — the only page left under `learn/` (URL kept stable) |
+| `community/`, `contact/`, `resources/`, `accessibility/`, `privacy/`, `terms/` | Standard content pages |
+| `assets/css/` | 5 stylesheets (see **Design system**) |
+| `assets/img/` | Content images (e.g. `coordination-ladder.webp`, the homepage infographic) |
 | `assets/js/` | Page behaviour — IIFEs + ES modules (see **JavaScript**) |
 | `assets/a11y-content/` | Per-page reading-level JSON (see **Reading-level system**) |
 | `assets/fonts/` | Self-hosted woff2 (Montserrat, Bangers) |
-| `components/core/` | Web components: `mgt-header`, `mgt-footer`, `mgt-newsletter`, `mgt-recall`, `mgt-credit` |
-| `content/notes/` | Markdown **source** for `/notes/` (does not ship) |
+| `components/core/` | Web components: `mgt-header`, `mgt-footer`, `mgt-newsletter`, `mgt-credit`, `mgt-reading-slider` |
 | `scripts/` | Node build tooling (does not ship, not run by CI) |
-| `vendor/` | Generated in-browser ML stack (gitignored) |
 
-**7 pages intentionally have no `<mgt-header>`/`<mgt-footer>`:** the 3 `lp/*`, `writers-digest/index.html`,
-`products/advisor/index.html` (standalone apps), and the `tools/` + `metron/` redirect stubs. Don't "fix" them by adding chrome.
+All pages carry `<mgt-header>`/`<mgt-footer>`.
 
 ## Design system (CSS)
 
-CSS is **6 external stylesheets** in `assets/css/`, not an inline block:
+CSS is **5 external stylesheets** in `assets/css/`, not an inline block:
 
 - `tokens.css` — the source of truth: all custom properties on `:root` + `@font-face` (self-hosted fonts).
 - `base.css` — reset, element typography, utilities.
-- `layout.css` — page structure, sections, cards, hero, TOC, footer, the `/notes/` idea web.
+- `layout.css` — page structure, sections, cards, hero, TOC, footer.
 - `accessibility.css` — runtime overrides keyed off `html[data-*]` (schemes, colour-vision, reading level).
 - `journey.css` — the "Next step" handoff card.
-- `learn-path.css` — lesson progress strip (only the 14 learn-track lesson pages link it).
 
 **Include order matters** and is consistent on every page:
 `tokens.css` → `base.css` → `layout.css` → page-local inline `<style>` → `accessibility.css` → `journey.css`.
@@ -91,17 +157,16 @@ There are **zero inline `<script>` bodies and zero inline `on*=` handlers** in t
 
 Two loading conventions, and they don't mix:
 
-- **Classic IIFE** (`<script src defer>`, no import/export): `accessibility.js`, `journey.js`, `tracking.js`, `ig-fit.js`, `toc.js`, `copy.js`, `learn-path.js`, `sounding-board.js`, the `explorable-*.js`.
-- **ES modules** (`<script type="module">`): `app.js`, `srs.js`, `review.js`, `learn-nudge.js`, and all `components/core/*.js`.
+- **Classic IIFE** (`<script src defer>`, no import/export): `accessibility.js`, `journey.js`, `tracking.js`, `ig-fit.js`, `toc.js`, `copy.js`, the `explorable-*.js`.
+- **ES modules** (`<script type="module">`): `app.js` and all `components/core/*.js`.
 
 Don't add `import`/`export` to an IIFE file or expect a module to set globals before the defer scripts run.
 
 - `a11y-init.js` — tiny IIFE loaded **synchronously in `<head>` (no defer)** so it sets `<html>` data-* before first paint. Don't add defer/async or a flash returns.
 - `app.js` — bootstrap (focus-visible, skip link, reduced-motion); exposes `window.MGT`.
-- `srs.js` — local-first Leitner spaced-repetition engine (localStorage `mgt:srs:v1`). Imported by `review.js`, `learn-nudge.js`, and `<mgt-recall>`. Its localStorage schema is a shared contract.
-- `components/core/*.js` — custom elements in open shadow DOM, self-registering on module load. `mgt-recall`/`mgt-credit` keep light-DOM fallback content so the page degrades with JS off — keep it.
+- `components/core/*.js` — custom elements in open shadow DOM, self-registering on module load. `mgt-credit` keeps light-DOM fallback content so the page degrades with JS off — keep it.
 
-LLM-backed UI (`sounding-board.js`, advisor) renders model output as **text, never HTML**. Explorables
+Any LLM-backed UI must render model output as **text, never HTML**. Explorables
 use pre-written representative answers, not live model calls.
 
 ## Reading-level system (`data-a11y` ⇄ a11y-content JSON) — read before editing copy
@@ -110,7 +175,7 @@ This is the subsystem most likely to bite you. The accessibility panel lets read
 level 1–5** (default 3). `accessibility.js` swaps managed prose to match:
 
 - Elements that carry copy are marked `data-a11y="<key>"`.
-- On load it fetches `/assets/a11y-content/<slug>.json`, where `<slug>` = the path with `index.html`/`.html`/trailing-`/` stripped and remaining `/` → `-` (root = `home`). E.g. `/learn/foundations/` → `learn-foundations.json`, `/notes/show-the-data.html` → `notes-show-the-data.json`.
+- On load it fetches `/assets/a11y-content/<slug>.json`, where `<slug>` = the path with `index.html`/`.html`/trailing-`/` stripped and remaining `/` → `-` (root = `home`). E.g. `/learn/influences.html` → `learn-influences.json`, `/infographics/good-at.html` → `infographics-good-at.json`.
 - Each JSON value is an **array of 5 HTML strings** (index 0 = level 1 … index 4 = level 5). The **inline HTML shipped in the page is the level-3 (index 2) variant**, and on every load the JSON's value is painted over the inline HTML.
 
 **Therefore: to change copy on a managed element you must edit BOTH the inline HTML and the JSON's
@@ -122,45 +187,35 @@ JSON repaints over it on next load.
 > every key is present, every array is exactly 5 non-empty strings, index 2 matches the inline HTML
 > (whitespace-normalised), and no reading level silently drops an `<a href>` the others have. Emphasis
 > differences (`<em>`/`<strong>`) are warnings, since those are a deliberate per-level style choice.
-> It is not run by CI. Known pre-existing failures it reports are listed at the end of this section.
+> It is not run by CI. It currently passes with zero errors; keep it that way.
 
 **Parity fails silently without that gate:** a missing key,
 a short (<5) variant array, or a misnamed/404 JSON just leaves elements stuck on their inline text with no
 error — which is why the gate above exists. Variants are injected via `innerHTML`, so they're trusted
 first-party HTML — keep them well-formed.
 
-**Known pre-existing failures** (`check-a11y.mjs` reports 23 errors across 7 sites; none are regressions,
-all predate the gate). Two kinds:
+**Known pre-existing failures:** none. The 23 that used to be listed here were all on pages removed in
+the 2026-09 reframe (Basics, the learn curriculum).
 
-- **A reading level drops a link the other levels have**, so that reader loses the navigation entirely:
-  `basics/augmented-intelligence/` `[why-it-matters]` L1, `basics/augmented-reality/` `[where-it-fits]`
-  L1/L2/L4/L5, `basics/llms/` `[treat-facts-as-guesses]` L4/L5,
-  `learn/foundations/what-is-ai.html` `[explorable-takeaway]` L4/L5,
-  `learn/frameworks/explanation.html` `[the-test]` L4/L5.
-- **`data-a11y` on a void element**, where `innerHTML` paints nothing so the key can never take effect:
-  `learn/use-cases/research.html` `[ex-vague]` and `[ex-directed]`, both on `<br>`.
-
-## Build steps (run from repo root; none are run by CI)
+## Build steps (run from repo root; not run by CI)
 
 ```bash
-node scripts/build-notes.mjs     # regenerate /notes/*.html from content/notes/*.md (wikilinks → backlinks)
-node scripts/check-cards.mjs     # quality-gate <mgt-recall> cards under learn/ (dup/missing ids, length)
-node scripts/check-a11y.mjs      # quality-gate the reading-level system (see below) — the parity check
-bash scripts/build-vendor.sh     # rebuild the in-browser ML stack under vendor/ (gitignored)
+node scripts/check-a11y.mjs      # quality-gate the reading-level system (see above) — the parity check
 ```
 
-`/notes/*.html` is **generated** — to change a note, edit `content/notes/<slug>.md` and rerun
-`build-notes.mjs`; don't hand-edit the note HTML. Run `check-cards.mjs` after touching recall cards.
-
 ## Deploy
+
+> **Removing a page does not unpublish it.** The sync is additive, so pages deleted from the repo
+> (e.g. the 2026-09 removal of `basics/`, `build/`, `learn/*` except influences, `notes/`, `products/`,
+> `chatty/`, `writers-digest/`, `lp/`, `tools/`, `metron/`) stay live on S3 until deleted from the
+> bucket by hand (`aws s3 rm s3://mgt-prod-site/<path> --recursive`) and CloudFront is invalidated.
 
 `.github/workflows/deploy.yml` deploys on **push to `main`** (or manual dispatch). It is **not** GitHub
 Pages — it's **S3 + CloudFront via GitHub OIDC** (no long-lived keys):
 
 1. Assume `arn:aws:iam::824604027328:role/github-deploy` (region `us-east-1`).
-2. `aws s3 sync` the site to `s3://mgt-prod-site/` — **additive (no `--delete`)**. Excludes `.git`, `.github`, `.claude`, `.playwright-mcp`, `scripts/`, `content/`, `vendor/`, `writers-digest/`, `*.md`, `CNAME`, `.DS_Store`; `notes/*` is excluded **except** `notes/*.html`.
-3. Build Writers Digest separately into `out/` (generates `app/config.js` with `WD_LLM_ENDPOINT='/api/wd'`) and sync to `/writers-digest/` **with `--delete`**.
-4. Invalidate CloudFront `E2SM2CL28GMTT0`.
+2. `aws s3 sync` the site to `s3://mgt-prod-site/` — **additive (no `--delete`)**. Excludes `.git`, `.github`, `.claude`, `.playwright-mcp`, `scripts/`, `content/`, `vendor/`, `notes/` (private working notes), `*.md`, `CNAME`, `.DS_Store`.
+3. Invalidate CloudFront `E2SM2CL28GMTT0`.
 
 Served at **monkey-got-thumbs.com** (+ www) via CloudFront `E2SM2CL28GMTT0` in account `824604027328` —
 the terraform-managed, canonical site (bucket `mgt-prod-site`, OAC + bucket policy granting `s3:GetObject`
@@ -180,10 +235,8 @@ and all Terraform. There are zero `*.tf` files here. Sibling directories like `.
 
 The frontend POSTs same-origin; CloudFront routes to pre-existing Lambdas:
 
-- `/api/llm` — Amazon Nova 2 Lite. Body `{system, messages, max_tokens, temperature}` → `{text}` / `{error}`. Used by `sounding-board.js`.
-- `/api/wd` — Writers Digest LLM (wired at deploy via `config.js`).
 - `/api/signup` — newsletter (`tracking.js` → `submitSignup`).
-- `/api/advisor` — agent-builder advisor (kereru.ai behind a Lambda).
+- `/api/advisor` — still configured in `tracking.js`, but no page uses it since `build/` was removed.
 
 Render any model output as **text, never HTML**.
 

@@ -4,14 +4,9 @@
 .playwright-mcp/
 .claude/
 
-# Private working notes stay out of git/deploy — but the generated public
-# evergreen web (notes/*.html, built from content/notes/ by scripts/build-notes.mjs) ships.
-notes/*
-!notes/*.html
+# Private working notes — never tracked, never deployed
+notes/
 
-# Public notes source (markdown) IS tracked
-!content/
-
-# Self-hosted model stack — large + regenerable via scripts/build-vendor.sh; deployed to S3, not git
+# Old self-hosted model stack (no longer used by any page)
 vendor/
 *-original.png

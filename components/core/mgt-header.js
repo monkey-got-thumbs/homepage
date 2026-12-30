@@ -240,10 +240,8 @@ class MGTHeader extends HTMLElement {
           <nav id="main-nav" role="navigation" aria-label="Primary">
             <a href="/">Home</a>
             <a href="/begin/">Begin</a>
-            <a href="/basics/">Basics</a>
             <a href="/discover/">Discover</a>
             <a href="/explore/">Explore</a>
-            <a href="/build/">Build</a>
           </nav>
         </div>
       </header>
@@ -351,7 +349,7 @@ class MGTHeader extends HTMLElement {
 
     links.forEach((link) => {
       const href = link.getAttribute('href');
-      // Section-prefix match so deep pages (e.g. /basics/memory/) light their nav item.
+      // Section-prefix match so deep pages (e.g. /explorables/trend.html under Explore) light their nav item.
       // Discover/Explore are section roots that front /infographics/ and /explorables/.
       const isCurrentPage = href === currentPath ||
                            (href !== '/' && currentPath.startsWith(href)) ||

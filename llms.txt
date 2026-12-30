@@ -1,0 +1,32 @@
+# Monkey Got Thumbs
+
+> How people, and people with agents, come to see the same thing. A web book and interactive novel in eleven chapters: collaboration is the amplifier of human productivity, three constraints cap it (bounded rationality, common knowledge, artificially imposed rulesets), and agents need shared structures that everyone, human or agent, can explore and read the same way. Stance: you can do it, and here is how. Running example: a hospital discharge queue.
+
+Every chapter opens with a summary of its claims and a list of its sections, and every section stands on its own. Each page has a Markdown version at `index.md` in the same folder. Story scenes are fiction (Port Hallam Hospital is invented); every claim outside them is sourced in the chapter notes, with a status label (established, contested, hearsay, refuted).
+
+## Chapters
+
+- [Chapter 1: Collaboration is the amplifier](https://monkey-got-thumbs.com/chapters/1-the-amplifier/index.md): Part I, The old mechanism. Collaboration multiplies what people can do, and three constraints cap it: bounded rationality, common knowledge, and rules imposed from outside the group.
+- [Chapter 2: The benefit of the doubt](https://monkey-got-thumbs.com/chapters/2-the-benefit-of-the-doubt/index.md): Part I, The old mechanism. High-trust collaboration is fast because experts and structure check once, upstream, so everyone downstream can safely extend the benefit of the doubt.
+- [Chapter 3: Gravity](https://monkey-got-thumbs.com/chapters/3-gravity/index.md): Part I, The old mechanism. Gravity is the model for shared ground: structure anyone, human or agent, can explore and read the same way. Focal points and Little's law show how it works.
+- [Chapter 4: Appliances](https://monkey-got-thumbs.com/chapters/4-appliances/index.md): Part I, The old mechanism. Experts build appliances so others can use their work: Hopper's compiler, Rust, and Erlang's formula, which puts a 95%-busy sign-off desk at a 19-hour wait.
+- [Chapter 5: Core, edge, penumbra, and the dragon](https://monkey-got-thumbs.com/chapters/5-the-bubble/index.md): Part II, The bubble. Knowledge sits in context bubbles: a strict core, a complex edge, a fringe of refuted claims, a penumbra of stories. Distance counts readings, not truth.
+- [Chapter 6: Who lives where](https://monkey-got-thumbs.com/chapters/6-who-lives-where/index.md): Part II, The bubble. Experts with AI build explorables at the core, journeymen with agents build presentations at the edge, and laypeople with AI build signposts in the penumbra.
+- [Chapter 7: Signposts](https://monkey-got-thumbs.com/chapters/7-signposts/index.md): Part III, How. A signpost points people at a context bubble without explaining it. Here is how to make one with AI, label its rung honestly, and test it on strangers.
+- [Chapter 8: Guided sequences](https://monkey-got-thumbs.com/chapters/8-guided-sequences/index.md): Part III, How. A slide deck can hold the right number and still hide it. A guided sequence gives each step one claim, in order, with checks, so every reader gets one reading.
+- [Chapter 9: Explorables](https://monkey-got-thumbs.com/chapters/9-explorables/index.md): Part III, How. An explorable is a model anyone can push on and get the same answer. Chapter 9 builds three: a busy sign-off desk, the Beer Game and the 85% hospital bed rule.
+- [Chapter 10: Did it land?](https://monkey-got-thumbs.com/chapters/10-did-it-land/index.md): Part III, How. A structure has landed when everyone who explores it, people and agents alike, reports the same outcome. Bets, grounding and cheap checks show if it has.
+- [Chapter 11: Edges move](https://monkey-got-thumbs.com/chapters/11-edges-move/index.md): Part IV, What comes next. Relieve one bottleneck and the queue moves to the next; experts' edges become everyone's appliances. Problems never run out, and one method starts each new one.
+
+## Front and back matter
+
+- [Contents](https://monkey-got-thumbs.com/contents/index.md): Contents of Monkey Got Thumbs: eleven chapters in four parts on collaboration, trust and structures that people and agents read the same way.
+- [Preface: You can do this](https://monkey-got-thumbs.com/preface/index.md): What Monkey Got Thumbs claims, why the monkey has thumbs, how to read a book that is also a novel, and what its labels on evidence mean.
+- [Glossary](https://monkey-got-thumbs.com/glossary/index.md): Definitions of the terms Monkey Got Thumbs uses in a fixed sense, from agent to variability, each linked to the chapter that introduces it.
+- [Recipes](https://monkey-got-thumbs.com/recipes/index.md): Step-by-step methods with example AI prompts for unwinding a task, making a signpost, a guided sequence and an explorable, and testing whether it landed.
+- [Bibliography](https://monkey-got-thumbs.com/bibliography/index.md): Every source cited in Monkey Got Thumbs, alphabetical by author, each linked back to the notes that cite it, with a line for sources known only at second hand.
+- [Colophon](https://monkey-got-thumbs.com/colophon/index.md): Who made Monkey Got Thumbs, how it was researched and written with AI, why it is built for people and agents alike, and what it is made of.
+
+## Optional
+
+- [Cover](https://monkey-got-thumbs.com/): the book's cover, epigraph and the coordination ladder figure.
